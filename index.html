@@ -2,591 +2,663 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA English</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURA English — Learn · Practice · Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --border: #334155;
-      --radius: 14px;
+      --bg-base: #0a101d;
+      --bg-card: #131c2e;
+      --bg-card-hover: #19243b;
+      --bg-featured: linear-gradient(145deg, #13283c 0%, #101b2e 100%);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.25);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-sky: #38bdf8;
+      --accent-btn: #60c5f8;
+      --accent-btn-text: #061320;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(circle at 90% 8%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 88px;
       line-height: 1.5;
-      padding: 20px 16px 64px;
     }
 
-    .container {
-      max-width: 920px;
+    .app-container {
+      max-width: 480px;
       margin: 0 auto;
+      padding: 0 16px;
     }
 
-    header {
+    /* Header */
+    .top-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .brand {
-      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #67d4fc 0%, #38bdf8 100%);
+      color: #061320;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      color: var(--text-primary);
+      line-height: 1.2;
     }
 
-    .brand span {
-      color: var(--accent);
-    }
-
-    .btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+    .brand-tagline {
+      font-size: 9px;
       font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+      max-width: 110px;
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-size: 13px;
+      width: 100%;
+      max-width: 165px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-box:focus {
+      border-color: var(--accent-sky);
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: 0.15s ease;
+      flex-shrink: 0;
     }
 
-    .btn:hover {
-      border-color: var(--accent);
+    /* Hero Welcome */
+    .hero {
+      padding: 24px 0 20px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #06131e;
-      border-color: var(--accent);
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-sky);
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.06);
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Stats */
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Stats Grid 2x2 */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 640px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      margin-bottom: 18px;
     }
 
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
       padding: 16px;
-    }
-
-    .stat-value {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Featured Lesson */
-    .featured {
-      background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
-      border: 1px solid #2563eb66;
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 28px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .badge {
-      align-self: flex-start;
-      background: #38bdf822;
-      color: var(--accent);
-      border: 1px solid #38bdf855;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .featured-top {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      min-height: 118px;
     }
 
-    .featured h1 {
-      font-size: 1.4rem;
-    }
-
-    .featured p {
-      color: #cbd5e1;
-      max-width: 68ch;
-      font-size: 0.95rem;
-    }
-
-    .featured-footer {
+    .stat-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-
-    .meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* Section */
-    .section {
-      margin-bottom: 28px;
-    }
-
-    .section-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 720px) {
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 460px) {
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-      transition: 0.15s ease;
-      display: flex;
-      flex-direction: column;
       gap: 6px;
     }
 
-    .skill-card:hover,
-    .skill-card.active {
-      border-color: var(--accent);
-      background: var(--surface-2);
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
-    .skill-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .stat-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .stat-value {
+      font-size: 26px;
       font-weight: 700;
+      color: var(--text-primary);
+      margin: 10px 0 4px;
+      line-height: 1.1;
     }
 
-    .pill {
-      font-size: 0.75rem;
-      padding: 2px 8px;
+    .stat-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Featured Lesson Card */
+    .featured-card {
+      background: var(--bg-featured);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .featured-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-sky);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .featured-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .featured-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent-btn);
+      color: var(--accent-btn-text);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 20px;
       border-radius: 999px;
-      background: #0f172a;
-      color: var(--muted);
-      border: 1px solid var(--border);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Habit Strip */
+    .habit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .habit-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .habit-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .habit-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .habit-streak {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    /* Skills Section */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .skill-card:hover, .skill-card:active {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+    }
+
+    .skill-icon {
+      font-size: 20px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .skill-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
     }
 
     .skill-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
     }
 
-    /* Module Panel */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .vocab-list,
-    .sentence-list,
-    .quiz-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .vocab-item,
-    .sentence-item,
-    .quiz-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .vocab-top {
+    /* Quick Links */
+    .quick-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
-    .vocab-word {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .vocab-ipa {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-left: 8px;
-    }
-
-    .vocab-example {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      font-style: italic;
-    }
-
-    .sentence-en {
+    .btn-secondary {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .sentence-vi {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .options {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 540px) {
-      .options {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .option-btn {
-      text-align: left;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      padding: 12px;
+      border-radius: 14px;
       cursor: pointer;
-      font-size: 0.88rem;
+      text-align: center;
     }
 
-    .option-btn.correct {
-      border-color: var(--accent-2);
-      background: #22c55e22;
-      color: #86efac;
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 10px 0 20px;
     }
 
-    .option-btn.wrong {
-      border-color: var(--danger);
-      background: #ef444422;
-      color: #fca5a5;
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 16, 29, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      z-index: 100;
     }
 
-    .empty-note {
-      color: var(--muted);
-      font-size: 0.92rem;
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      font-size: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">AURA <span>English</span></div>
-      <button class="btn" id="resetBtn" type="button">Đặt lại tiến độ</button>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div class="brand-info">
+          <span class="brand-name">AURA English</span>
+          <span class="brand-tagline">LEARN · PRACTICE · MASTER</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <input type="text" id="searchInput" class="search-box" placeholder="Tìm từ vựng, chủ đề" />
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">≡</button>
+      </div>
     </header>
 
-    <!-- Thống kê -->
-    <section class="stats-grid" id="statsGrid"></section>
-
-    <!-- Bài học đề xuất -->
-    <section class="featured" id="featuredSection"></section>
-
-    <!-- Danh sách kỹ năng -->
-    <section class="section">
-      <h2 class="section-title">Kỹ năng luyện tập</h2>
-      <div class="skills-grid" id="skillsGrid"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-eyebrow">YOUR PERSONAL ENGLISH STUDIO</div>
+      <h1 class="hero-title">Chào mừng đến với AURA 👋</h1>
+      <p class="hero-subtitle">Học một chút mỗi ngày. Tiến bộ từng bước.</p>
     </section>
 
-    <!-- Khu vực học tập động -->
-    <section class="section">
-      <h2 class="section-title" id="activeSectionTitle">Từ vựng</h2>
-      <div class="panel" id="contentPanel"></div>
+    <!-- Stats 2x2 Grid -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Từ đã ghi nhớ</span>
+          <span class="stat-icon">📚</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statWords">0</div>
+          <div class="stat-desc">Tiếp tục xây vốn từ</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Chuỗi ngày học</span>
+          <span class="stat-icon">🔥</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-desc">Ngày liên tiếp</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Bài luyện tập</span>
+          <span class="stat-icon">✍️</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statLessons">0</div>
+          <div class="stat-desc">Tổng lượt hoàn thành</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Kho nội dung</span>
+          <span class="stat-icon">🧠</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statLibrary">0</div>
+          <div class="stat-desc">Từ, câu và câu hỏi</div>
+        </div>
+      </div>
     </section>
+
+    <!-- Featured Lesson -->
+    <section class="featured-card">
+      <div class="featured-badge">BÀI HỌC ĐỀ XUẤT</div>
+      <h2 class="featured-title">20 phút tiếng Anh mỗi ngày</h2>
+      <p class="featured-desc">
+        Bắt đầu với từ vựng thiết yếu, luyện nghe câu ngắn và kiểm tra khả năng ghi nhớ. AURA sẽ lưu tiến độ trên thiết bị của bạn.
+      </p>
+      <button class="btn-primary" id="startLearningBtn">Bắt đầu học →</button>
+    </section>
+
+    <!-- Habit Bar -->
+    <section class="habit-card">
+      <div class="habit-left">
+        <span class="habit-tag">THÓI QUEN HỌC</span>
+        <span class="habit-sub">Ngày học liên tiếp</span>
+      </div>
+      <div class="habit-streak"><span id="habitStreakNum">0</span> 🔥</div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section>
+      <div class="section-header">
+        <h3 class="section-title">Học theo kỹ năng</h3>
+        <span class="section-hint">Chọn một hoạt động</span>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <div class="skill-card" data-skill="vocabulary">
+          <span class="skill-icon">📚</span>
+          <div class="skill-name">Từ vựng</div>
+          <div class="skill-desc">Học theo chủ đề & cấp độ</div>
+        </div>
+
+        <div class="skill-card" data-skill="grammar">
+          <span class="skill-icon">✍️</span>
+          <div class="skill-name">Ngữ pháp</div>
+          <div class="skill-desc">Quy tắc và bài tập</div>
+        </div>
+
+        <div class="skill-card" data-skill="listening">
+          <span class="skill-icon">🎧</span>
+          <div class="skill-name">Nghe hiểu</div>
+          <div class="skill-desc">Nghe câu tiếng Anh</div>
+        </div>
+
+        <div class="skill-card" data-skill="pronunciation">
+          <span class="skill-icon">🗣️</span>
+          <div class="skill-name">Phát âm</div>
+          <div class="skill-desc">IPA và luyện âm</div>
+        </div>
+
+        <div class="skill-card" data-skill="speaking">
+          <span class="skill-icon">🎙️</span>
+          <div class="skill-name">Luyện nói</div>
+          <div class="skill-desc">Nói và nhận diện giọng</div>
+        </div>
+
+        <div class="skill-card" data-skill="review">
+          <span class="skill-icon">🧠</span>
+          <div class="skill-name">Ôn tập thông minh</div>
+          <div class="skill-desc">Ghi nhớ theo lịch lặp lại</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+      <button class="btn-secondary" id="continueBtn">Tiếp tục học</button>
+      <button class="btn-secondary" id="vocabBankBtn">Xem kho từ →</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      AURA English · Phiên bản nền tảng 2.0 · Dữ liệu học tập lưu trên thiết bị
+    </footer>
   </div>
 
-  <script src="data.js"></script>
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="vocab">
+        <span class="nav-icon">📚</span>
+        <span>Từ vựng</span>
+      </button>
+      <button class="nav-item" data-tab="review">
+        <span class="nav-icon">🧠</span>
+        <span>Ôn tập</span>
+      </button>
+      <button class="nav-item" data-tab="listen">
+        <span class="nav-icon">🎧</span>
+        <span>Nghe</span>
+      </button>
+      <button class="nav-item" data-tab="progress">
+        <span class="nav-icon">📈</span>
+        <span>Tiến độ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Optional external data.js (nếu có sẽ tự nạp, nếu không có vẫn chạy mặc định không lỗi) -->
+  <script src="./data.js" onerror="console.log('Chạy chế độ dữ liệu mặc định')"></script>
   <script>
-    (function () {
-      const STORAGE_KEY = "AURA_ENGLISH_STATE_V1";
-      const baseData = window.AURA_DATA || {};
+    // Khởi tạo dữ liệu từ localStorage hoặc data.js nếu có
+    const defaultStats = {
+      words: 0,
+      streak: 0,
+      lessons: 0,
+      library: Array.isArray(window.AURA_DATA) ? window.AURA_DATA.length : 0
+    };
 
-      function loadState() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-          if (saved && saved.stats) return saved;
-        } catch (_) {}
-        return {
-          stats: { ...(baseData.stats || { words: 0, streak: 0, lessons: 0, library: 0 }) },
-          activeSkill: "vocabulary",
-          quizAnswers: {}
-        };
-      }
+    const savedStats = JSON.parse(localStorage.getItem('aura_stats')) || defaultStats;
 
-      let state = loadState();
+    function renderStats() {
+      document.getElementById('statWords').textContent = savedStats.words;
+      document.getElementById('statStreak').textContent = savedStats.streak;
+      document.getElementById('habitStreakNum').textContent = savedStats.streak;
+      document.getElementById('statLessons').textContent = savedStats.lessons;
+      document.getElementById('statLibrary').textContent = savedStats.library;
+    }
 
-      function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      }
-
-      function speak(text) {
-        if (!("speechSynthesis" in window) || !text) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        window.speechSynthesis.speak(utter);
-      }
-
-      function renderStats() {
-        const s = state.stats;
-        const items = [
-          { label: "Từ đã ghi nhớ", value: s.words },
-          { label: "Chuỗi ngày học", value: s.streak },
-          { label: "Bài đã hoàn thành", value: s.lessons },
-          { label: "Tổng mục trong kho", value: s.library }
-        ];
-        document.getElementById("statsGrid").innerHTML = items
-          .map(
-            (i) => `
-              <div class="stat-card">
-                <div class="stat-value">${i.value}</div>
-                <div class="stat-label">${i.label}</div>
-              </div>
-            `
-          )
-          .join("");
-      }
-
-      function renderFeatured() {
-        const f = baseData.featuredLesson;
-        if (!f) return;
-        document.getElementById("featuredSection").innerHTML = `
-          <div class="featured-top">
-            <span class="badge">${f.badge}</span>
-            <span class="meta">Thời lượng dự kiến: ~${f.estimatedMinutes} phút</span>
-          </div>
-          <h1>${f.title}</h1>
-          <p>${f.description}</p>
-          <div class="featured-footer">
-            <button class="btn btn-primary" id="startFeaturedBtn" type="button">${f.cta}</button>
-          </div>
-        `;
-        document.getElementById("startFeaturedBtn").addEventListener("click", () => {
-          state.stats.lessons += 1;
-          state.activeSkill = "vocabulary";
-          saveState();
-          renderStats();
-          renderSkills();
-          renderContent();
-        });
-      }
-
-      function renderSkills() {
-        const skills = baseData.skills || [];
-        const grid = document.getElementById("skillsGrid");
-        grid.innerHTML = skills
-          .map(
-            (sk) => `
-              <button
-                type="button"
-                class="skill-card ${state.activeSkill === sk.key ? "active" : ""}"
-                data-skill="${sk.key}"
-              >
-                <div class="skill-head">
-                  <span>${sk.name}</span>
-                  <span class="pill">${sk.itemCount} mục</span>
-                </div>
-                <div class="skill-desc">${sk.desc}</div>
-              </button>
-            `
-          )
-          .join("");
-
-        grid.querySelectorAll(".skill-card").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.activeSkill = btn.dataset.skill;
-            saveState();
-            renderSkills();
-            renderContent();
-          });
-        });
-      }
-
-      function renderContent() {
-        const key = state.activeSkill;
-        const skillObj = (baseData.skills || []).find((s) => s.key === key);
-        const titleEl = document.getElementById("activeSectionTitle");
-        const panelEl = document.getElementById("contentPanel");
-        titleEl.textContent = skillObj ? skillObj.name : "Nội dung học";
-
-        if (key === "vocabulary" || key === "pronunciation" || key === "review") {
-          const list = baseData.vocabulary || [];
-          panelEl.innerHTML = `<div class="vocab-list">${list
-            .map(
-              (v) => `
-                <div class="vocab-item">
-                  <div class="vocab-top">
-                    <div>
-                      <span class="vocab-word">${v.word}</span>
-                      <span class="vocab-ipa">${v.ipa}</span>
-                    </div>
-                    <span class="pill">${v.topic} · ${v.level}</span>
-                  </div>
-                  <div style="margin-top:6px;">${v.meaning}</div>
-                  <div class="vocab-example">"${v.example}"</div>
-                  <div style="margin-top:10px; display:flex; gap:8px;">
-                    <button class="btn" type="button" onclick="window.__auraSpeak('${v.word.replace(/'/g, "\\'")}')">Nghe từ</button>
-                  </div>
-                </div>
-              `
-            )
-            .join("")}</div>`;
-          return;
-        }
-
-        if (key === "listening" || key === "speaking") {
-          const list = baseData.sentences || [];
-          panelEl.innerHTML = `<div class="sentence-list">${list
-            .map(
-              (s) => `
-                <div class="sentence-item">
-                  <div class="sentence-en">${s.en}</div>
-                  <div class="sentence-vi">${s.vi}</div>
-                  <div style="margin-top:10px;">
-                    <button class="btn" type="button" onclick="window.__auraSpeak('${s.en.replace(/'/g, "\\'")}')">Phát âm thanh</button>
-                  </div>
-                </div>
-              `
-            )
-            .join("")}</div>`;
-          return;
-        }
-
-        if (key === "grammar") {
-          const quizzes = baseData.quizzes || [];
-          panelEl.innerHTML = `<div class="quiz-list">${quizzes
-            .map((q, qIdx) => {
-              const chosen = state.quizAnswers[q.id];
-              return `
-                <div class="quiz-item">
-                  <div style="font-weight:600;">Câu ${qIdx + 1}: ${q.question}</div>
-                  <div class="options">
-                    ${q.options
-                      .map((opt, optIdx) => {
-                        let cls = "option-btn";
-                        if (chosen !== undefined) {
-                          if (optIdx === q.answerIndex) cls += " correct";
-                          else if (optIdx === chosen) cls += " wrong";
-                        }
-                        return `<button type="button" class="${cls}" data-qid="${q.id}" data-oid="${optIdx}">${opt}</button>`;
-                      })
-                      .join("")}
-                  </div>
-                </div>
-              `;
-            })
-            .join("")}</div>`;
-
-          panelEl.querySelectorAll(".option-btn").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const qid = btn.dataset.qid;
-              const oid = Number(btn.dataset.oid);
-              state.quizAnswers[qid] = oid;
-              saveState();
-              renderContent();
-            });
-          });
-          return;
-        }
-
-        panelEl.innerHTML = `<p class="empty-note">Chưa có nội dung cho mục này.</p>`;
-      }
-
-      window.__auraSpeak = speak;
-
-      document.getElementById("resetBtn").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY);
-        state = {
-          stats: { ...(baseData.stats || { words: 0, streak: 0, lessons: 0, library: 0 }) },
-          activeSkill: "vocabulary",
-          quizAnswers: {}
-        };
-        renderStats();
-        renderSkills();
-        renderContent();
+    // Xử lý chuyển tab thanh điều hướng dưới
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
       });
+    });
 
-      renderStats();
-      renderFeatured();
-      renderSkills();
-      renderContent();
-    })();
+    // Tương tác cơ bản để kiểm tra lưu tiến độ
+    document.getElementById('startLearningBtn').addEventListener('click', () => {
+      alert('Sẵn sàng bắt đầu bài học 20 phút hôm nay!');
+    });
+
+    renderStats();
   </script>
 </body>
 </html>
