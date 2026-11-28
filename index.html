@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>AURA — Luyện Tiếng Anh Theo Chủ Đề</title>
+  <meta name="theme-color" content="#0b1120" />
+  <title>AURA — Studio Luyện Tiếng Anh & Thẻ Ghi Nhớ</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --text: #f8fafc;
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #172033;
+      --panel-3: #1e293b;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.16);
-      --radius: 14px;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 14px 34px rgba(2, 6, 23, 0.45);
     }
 
     * {
@@ -26,30 +32,40 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(34, 197, 94, 0.06), transparent 38%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 48px;
+      min-height: 100vh;
     }
 
-    .container {
-      max-width: 1120px;
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 16px;
-    }
-
-    header {
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 16px;
     }
 
     .brand {
@@ -58,696 +74,913 @@
       gap: 10px;
     }
 
-    .brand h1 {
-      font-size: 1.25rem;
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #041322;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-title {
       font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
     }
 
-    .badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    .header-actions {
+    .stats-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 240px;
+      gap: 8px;
     }
 
-    .install-trigger {
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.12);
+    .pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong {
       color: var(--text);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 460px;
+      justify-content: flex-end;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--panel-2);
       font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--panel-2);
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .install-trigger:hover {
-      background: rgba(56, 189, 248, 0.22);
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 200px;
-      max-width: 340px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .search-box input:focus {
+    .btn-ghost:hover {
       border-color: var(--accent);
+      background: var(--panel-3);
     }
 
-    .section-title {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .topics-grid {
+    /* Main Layout */
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 10px;
-      margin-bottom: 20px;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
     }
 
-    .topic-card {
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .topic-card:hover {
-      transform: translateY(-1px);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .topic-card.active {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: var(--accent);
-    }
-
-    .topic-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 0.96rem;
-    }
-
-    .topic-meta {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .workspace {
-      background: var(--surface);
+    /* Sidebar: Roadmap & Topics */
+    .sidebar {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 72px;
     }
 
-    .topic-banner {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+    @media (max-width: 960px) {
+      .sidebar {
+        position: static;
+      }
     }
 
-    .topic-banner h2 {
-      font-size: 1.3rem;
-      margin-bottom: 6px;
-    }
-
-    .topic-banner p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
-    }
-
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--surface-2);
+    .roadmap-box {
+      background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
-    .word-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .word {
-      font-size: 1.12rem;
-      font-weight: 700;
+    .roadmap-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--accent);
-    }
-
-    .ipa {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .meaning {
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .tip {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.45);
-      padding: 7px 10px;
-      border-radius: 8px;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
-    .example-en {
-      font-size: 0.9rem;
-      color: #f8fafc;
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
-    .example-vi {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .speak-btn {
-      margin-top: 8px;
-      padding: 5px 10px;
+    .stage-btn {
+      padding: 7px 6px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      background: var(--panel);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .stage-btn.active {
+      background: var(--accent);
+      color: #062136;
+      border-color: var(--accent);
+    }
+
+    .stage-desc {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .domain-group {
+      margin-bottom: 12px;
+    }
+
+    .domain-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 6px 6px 4px;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .topic-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .topic-btn:hover {
+      background: var(--panel-2);
+    }
+
+    .topic-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .topic-btn-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .topic-btn-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topic-btn-count {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--panel-2);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--panel-3);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+      max-width: 680px;
+    }
+
+    .mode-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mode-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--panel-2);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #062136;
+      font-weight: 700;
+    }
+
+    .utility-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toggle-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
       font-size: 0.8rem;
       cursor: pointer;
     }
 
-    .speak-btn:hover {
+    .toggle-chip.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .content-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Anki Flashcard Stage */
+    .anki-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .anki-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .anki-card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel-3));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 28px 24px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .anki-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .anki-pos {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .anki-word {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .anki-ipa {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .anki-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 18px 0;
+    }
+
+    .anki-meaning {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .anki-tip {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: rgba(11, 17, 32, 0.5);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .anki-ex-en {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .anki-ex-vi {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .anki-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-action {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-2);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: var(--panel-3);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062136;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .rating-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .rating-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .rate-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .rate-btn strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .rate-btn span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .rate-btn.r1:hover { border-color: var(--red); }
+    .rate-btn.r2:hover { border-color: var(--amber); }
+    .rate-btn.r3:hover { border-color: var(--accent); }
+    .rate-btn.r4:hover { border-color: var(--green); }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .v-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .v-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .v-word {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .v-ipa {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .v-meaning {
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .v-meaning.hidden-blur,
+    .v-ex-vi.hidden-blur {
+      filter: blur(6px);
+      user-select: none;
+    }
+
+    .v-ex {
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+
+    .v-ex-vi {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .v-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
       border-color: var(--accent);
     }
 
-    .listening-list {
+    .status-badge {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-badge.mastered {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    /* Listening & Grammar */
+    .listen-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .listen-item {
+    .listen-row {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--surface-2);
+    }
+
+    .grammar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-card {
+      background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
-    .grammar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .q-text {
+    .q-title {
       font-weight: 600;
       margin-bottom: 10px;
     }
 
-    .options {
+    .q-opts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 8px;
     }
 
-    .opt-btn {
+    .q-opt {
       padding: 9px 12px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      background: var(--panel);
       text-align: left;
+      font-size: 0.88rem;
       cursor: pointer;
-      font-size: 0.9rem;
     }
 
-    .opt-btn.correct {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: var(--accent-2);
+    .q-opt.correct {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.16);
       color: #bbf7d0;
     }
 
-    .opt-btn.wrong {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: var(--danger);
+    .q-opt.wrong {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.16);
       color: #fecaca;
     }
 
-    .explain {
+    .q-exp {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 9px;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(11, 17, 32, 0.65);
       border-left: 3px solid var(--accent);
-      font-size: 0.88rem;
-      color: #e2e8f0;
+      font-size: 0.86rem;
+      color: #cbd5e1;
       display: none;
     }
 
-    .explain.show {
+    .q-exp.show {
       display: block;
     }
 
-    .empty {
-      padding: 24px;
-      text-align: center;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    /* Modal cài ra màn hình chính */
-    .modal-backdrop {
+    /* Modal */
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
-    .modal-backdrop.open {
+    .modal.open {
       display: flex;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
       max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 20px;
     }
 
-    .modal-head {
+    .modal-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 12px;
     }
 
-    .modal-head h3 {
-      font-size: 1.08rem;
-    }
-
-    .close-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-
-    .guide-card {
-      background: var(--surface-2);
+    .guide-box {
+      background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .guide-card strong {
+    .guide-box strong {
       display: block;
-      margin-bottom: 4px;
       color: var(--accent);
+      margin-bottom: 4px;
     }
 
-    .direct-install-btn {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent-2);
-      color: #052e16;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-      display: none;
-    }
-
-    .direct-install-btn.show {
-      display: block;
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <span style="font-size:1.4rem;">⚡</span>
-        <h1>AURA English</h1>
-        <span class="badge" id="topicCountBadge">0 chủ đề</span>
-      </div>
-      <div class="header-actions">
-        <button class="install-trigger" id="openInstallBtn" type="button">📲 Cài ra màn hình chính</button>
-        <div class="search-box">
-          <input id="searchInput" type="search" placeholder="Tìm chủ đề, từ vựng, nghĩa..." />
+        <div class="brand-logo">A</div>
+        <div>
+          <div class="brand-title">AURA English</div>
+          <div class="brand-sub">Lộ trình · Chủ đề · Thẻ Anki</div>
         </div>
       </div>
-    </header>
 
-    <div class="section-title">
-      <span>Danh sách chủ đề</span>
-      <span id="filterStatus"></span>
+      <div class="stats-strip">
+        <div class="pill">Chủ đề: <strong id="statTopics">0</strong></div>
+        <div class="pill">Từ vựng: <strong id="statVocab">0</strong></div>
+        <div class="pill">Đã thuộc: <strong id="statMastered">0</strong></div>
+      </div>
+
+      <div class="top-actions">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Tìm chủ đề, từ, nghĩa..." />
+        </div>
+        <button class="btn-ghost" id="openInstallBtn" type="button">📲 Cài App</button>
+      </div>
     </div>
-    <div class="topics-grid" id="topicsGrid"></div>
-
-    <main class="workspace" id="workspace"></main>
   </div>
 
-  <div class="modal-backdrop" id="installModal" aria-hidden="true">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📲 Thêm AURA ra màn hình chính</h3>
-        <button class="close-btn" id="closeInstallBtn" type="button">Đóng</button>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="roadmap-box">
+        <div class="roadmap-label">Lộ trình học</div>
+        <div class="stage-tabs" id="stageTabs">
+          <button class="stage-btn active" data-stage="all">Tất cả</button>
+          <button class="stage-btn" data-stage="foundation">Nền tảng</button>
+          <button class="stage-btn" data-stage="applied">Ứng dụng</button>
+        </div>
+        <div class="stage-desc" id="stageDesc">Học trọn bộ chủ đề hiện có trong data.js theo từng nhóm ngữ cảnh.</div>
       </div>
-      <div class="guide-card">
+
+      <div id="sidebarDomains"></div>
+    </aside>
+
+    <main class="main-col">
+      <section class="hero-card" id="heroCard"></section>
+
+      <div class="mode-bar">
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="anki">🃏 Thẻ Anki</button>
+          <button class="mode-tab" data-mode="vocab">📚 Danh sách từ</button>
+          <button class="mode-tab" data-mode="listening">🎧 Nghe & Nói</button>
+          <button class="mode-tab" data-mode="grammar">✍️ Ngữ pháp</button>
+        </div>
+
+        <div class="utility-toggles">
+          <button class="toggle-chip" id="toggleMeaningBtn" type="button">👁️ Ẩn nghĩa</button>
+          <button class="toggle-chip" id="toggleViBtn" type="button">🌐 Ẩn dịch Việt</button>
+        </div>
+      </div>
+
+      <section class="content-panel" id="contentPanel"></section>
+    </main>
+  </div>
+
+  <div class="modal" id="installModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>📲 Cài AURA ra màn hình chính</h3>
+        <button class="btn-ghost" id="closeInstallBtn" type="button">Đóng</button>
+      </div>
+      <div class="guide-box">
         <strong>iPhone / iPad (Safari)</strong>
-        Mở trang bằng Safari → bấm nút <b>Chia sẻ</b> (biểu tượng mũi tên lên) → chọn <b>Thêm vào MH chính</b> (Add to Home Screen).
+        Mở trang bằng Safari → bấm nút <b>Chia sẻ</b> → chọn <b>Thêm vào MH chính</b> để dùng như app độc lập.
       </div>
-      <div class="guide-card">
+      <div class="guide-box">
         <strong>Android (Chrome)</strong>
-        Bấm nút cài đặt bên dưới (nếu hiện) hoặc bấm menu <b>⋮</b> → chọn <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.
+        Bấm nút cài đặt (nếu xuất hiện) hoặc bấm menu <b>⋮</b> → chọn <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.
       </div>
-      <button class="direct-install-btn" id="directInstallBtn" type="button">Cài đặt ngay trên thiết bị này</button>
+      <button class="btn-action btn-primary" id="directInstallBtn" style="width:100%;display:none;" type="button">
+        Cài đặt trực tiếp trên thiết bị này
+      </button>
     </div>
   </div>
 
   <script src="data.js"></script>
   <script>
     (function () {
+      const STORAGE_KEY = "aura_english_progress_v1";
       const rawData = window.AURA_DATA;
-      const topics = Array.isArray(rawData && rawData.topics) ? rawData.topics : [];
+      const rawTopics = Array.isArray(rawData && rawData.topics) ? rawData.topics : [];
 
-      const topicsGrid = document.getElementById("topicsGrid");
-      const workspace = document.getElementById("workspace");
-      const searchInput = document.getElementById("searchInput");
-      const topicCountBadge = document.getElementById("topicCountBadge");
-      const filterStatus = document.getElementById("filterStatus");
+      const DOMAIN_META = {
+        family_life: { label: "🏠 Gia đình & Đời sống", stage: "foundation" },
+        work_tech: { label: "💼 Công việc & Kỹ thuật", stage: "applied" },
+        society_travel: { label: "🌍 Xã hội & Di chuyển", stage: "applied" },
+        communication: { label: "💬 Giao tiếp & Khác", stage: "foundation" }
+      };
 
-      const installModal = document.getElementById("installModal");
-      const openInstallBtn = document.getElementById("openInstallBtn");
-      const closeInstallBtn = document.getElementById("closeInstallBtn");
-      const directInstallBtn = document.getElementById("directInstallBtn");
+      const STAGE_DESC = {
+        all: "Xem toàn bộ chủ đề trong data.js, phân loại theo nhóm Gia đình, Xã hội, Công việc và Giao tiếp.",
+        foundation: "Giai đoạn nền tảng: sinh hoạt hằng ngày, gia đình, ăn uống và giao tiếp cơ bản.",
+        applied: "Giai đoạn ứng dụng: môi trường làm việc, kỹ thuật, xử lý sự cố và bối cảnh xã hội."
+      };
 
+      function classifyDomain(topic) {
+        const key = `${topic.id || ""} ${topic.name || ""} ${topic.description || ""}`.toLowerCase();
+        if (/(family|home|house|kitchen|health|parent|child|gia đình|nhà|sức khỏe|đời sống)/.test(key)) {
+          return "family_life";
+        }
+        if (/(work|office|tech|engineer|debug|job|career|business|công việc|kỹ thuật|sửa|làm việc|văn phòng)/.test(key)) {
+          return "work_tech";
+        }
+        if (/(society|travel|city|transport|bus|shop|restaurant|dining|xã hội|du lịch|di chuyển|mua sắm|nhà hàng)/.test(key)) {
+          return "society_travel";
+        }
+        return "communication";
+      }
+
+      const topics = rawTopics.map((t) => {
+        const domain = t.domain && DOMAIN_META[t.domain] ? t.domain : classifyDomain(t);
+        return {
+          ...t,
+          domain,
+          vocab: Array.isArray(t.vocab) ? t.vocab : [],
+          listening: Array.isArray(t.listening) ? t.listening : [],
+          grammar: Array.isArray(t.grammar) ? t.grammar : []
+        };
+      });
+
+      let progress = loadProgress();
+      let activeStage = "all";
+      let activeTopicId = topics[0] ? topics[0].id : "";
+      let activeMode = "anki";
+      let searchQuery = "";
+      let ankiIndex = 0;
+      let ankiRevealed = false;
+      let hideMeaning = false;
+      let hideVi = false;
       let deferredPrompt = null;
 
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        directInstallBtn.classList.add("show");
-      });
-
-      openInstallBtn.addEventListener("click", () => {
-        installModal.classList.add("open");
-        installModal.setAttribute("aria-hidden", "false");
-      });
-
-      function closeModal() {
-        installModal.classList.remove("open");
-        installModal.setAttribute("aria-hidden", "true");
+      function loadProgress() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return {
+            cards: parsed.cards || {},
+            quizScore: parsed.quizScore || {}
+          };
+        } catch {
+          return { cards: {}, quizScore: {} };
+        }
       }
 
-      closeInstallBtn.addEventListener("click", closeModal);
-      installModal.addEventListener("click", (e) => {
-        if (e.target === installModal) closeModal();
-      });
-
-      directInstallBtn.addEventListener("click", async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        directInstallBtn.classList.remove("show");
-        closeModal();
-      });
-
-      topicCountBadge.textContent = `${topics.length} chủ đề`;
-
-      if (!topics.length) {
-        topicsGrid.innerHTML = "";
-        workspace.outerHTML = `
-          <div class="empty">
-            Không tìm thấy <code>window.AURA_DATA.topics</code>. Kiểm tra lại đường dẫn thẻ <code>&lt;script src="data.js"&gt;</code>.
-          </div>`;
-        return;
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch {}
       }
 
-      let activeTopicId = topics[0].id;
-      let activeTab = "vocab";
-      let searchQuery = "";
+      function cardKey(topicId, word) {
+        return `${topicId}::${word}`;
+      }
 
       function speak(text) {
-        if (!("speechSynthesis" in window)) return;
+        if (!("speechSynthesis" in window) || !text) return;
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        utter.rate = 0.95;
-        window.speechSynthesis.speak(utter);
-      }
-
-      function matchesQuery(topic, q) {
-        if (!q) return true;
-        const needle = q.toLowerCase();
-        const inTopic =
-          (topic.name || "").toLowerCase().includes(needle) ||
-          (topic.description || "").toLowerCase().includes(needle);
-        if (inTopic) return true;
-
-        const inVocab = (topic.vocab || []).some(
-          (v) =>
-            (v.word || "").toLowerCase().includes(needle) ||
-            (v.meaning || "").toLowerCase().includes(needle) ||
-            (v.example || "").toLowerCase().includes(needle) ||
-            (v.exampleVi || "").toLowerCase().includes(needle)
-        );
-        if (inVocab) return true;
-
-        return (topic.listening || []).some((s) => s.toLowerCase().includes(needle));
-      }
-
-      function renderTopics() {
-        const filtered = topics.filter((t) => matchesQuery(t, searchQuery));
-        filterStatus.textContent = searchQuery
-          ? `Hiển thị ${filtered.length}/${topics.length} chủ đề`
-          : `Đang tải đủ ${topics.length} chủ đề`;
-
-        if (!filtered.length) {
-          topicsGrid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Không có chủ đề nào khớp với "${escapeHtml(searchQuery)}".</div>`;
-          return;
-        }
-
-        if (!filtered.some((t) => t.id === activeTopicId)) {
-          activeTopicId = filtered[0].id;
-        }
-
-        topicsGrid.innerHTML = filtered
-          .map((t) => {
-            const vCount = (t.vocab || []).length;
-            const lCount = (t.listening || []).length;
-            const gCount = (t.grammar || []).length;
-            const isActive = t.id === activeTopicId;
-            return `
-              <button class="topic-card ${isActive ? "active" : ""}" data-id="${escapeHtml(t.id)}">
-                <div class="topic-head">
-                  <span>${escapeHtml(t.icon || "📘")}</span>
-                  <span>${escapeHtml(t.name)}</span>
-                </div>
-                <div class="topic-meta">${vCount} từ · ${lCount} nghe/nói · ${gCount} ngữ pháp</div>
-              </button>
-            `;
-          })
-          .join("");
-
-        topicsGrid.querySelectorAll(".topic-card").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeTopicId = btn.dataset.id;
-            renderTopics();
-            renderWorkspace();
-          });
-        });
-      }
-
-      function renderWorkspace() {
-        const topic = topics.find((t) => t.id === activeTopicId) || topics[0];
-        const vocab = topic.vocab || [];
-        const listening = topic.listening || [];
-        const grammar = topic.grammar || [];
-
-        let contentHtml = "";
-
-        if (activeTab === "vocab") {
-          contentHtml = `
-            <div class="vocab-grid">
-              ${vocab
-                .map(
-                  (item) => `
-                <article class="card">
-                  <div class="word-row">
-                    <span class="word">${escapeHtml(item.word)}</span>
-                    <span class="ipa">${escapeHtml(item.ipa || "")}</span>
-                  </div>
-                  <div class="meaning">${escapeHtml(item.meaning)}</div>
-                  ${item.tip ? `<div class="tip">Mẹo: ${escapeHtml(item.tip)}</div>` : ""}
-                  <div class="example-en">${escapeHtml(item.example || "")}</div>
-                  <div class="example-vi">${escapeHtml(item.exampleVi || "")}</div>
-                  <button class="speak-btn" data-speak="${escapeHtml(item.word)}">🔊 Nghe từ</button>
-                  ${
-                    item.example
-                      ? `<button class="speak-btn" data-speak="${escapeHtml(item.example)}">🔊 Nghe câu ví dụ</button>`
-                      : ""
-                  }
-                </article>
-              `
-                )
-                .join("")}
-            </div>
-          `;
-        } else if (activeTab === "listening") {
-          contentHtml = `
-            <div class="listening-list">
-              ${listening
-                .map(
-                  (line, idx) => `
-                <div class="listen-item">
-                  <div>
-                    <span style="color:var(--muted);font-weight:600;margin-right:8px;">#${idx + 1}</span>
-                    <span>${escapeHtml(line)}</span>
-                  </div>
-                  <button class="speak-btn" data-speak="${escapeHtml(line)}">🔊 Đọc</button>
-                </div>
-              `
-                )
-                .join("")}
-            </div>
-          `;
-        } else if (activeTab === "grammar") {
-          contentHtml = `
-            <div class="grammar-list">
-              ${grammar
-                .map((g, qIdx) => {
-                  const opts = (g.options || [])
-                    .map(
-                      (opt, oIdx) => `
-                    <button class="opt-btn" data-q="${qIdx}" data-o="${oIdx}" data-ans="${g.ans}">
-                      ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
-                    </button>
-                  `
-                    )
-                    .join("");
-                  return `
-                    <div class="card">
-                      <div class="q-text">Câu ${qIdx + 1}: ${escapeHtml(g.q)}</div>
-                      <div class="options">${opts}</div>
-                      <div class="explain" id="explain-${qIdx}">${escapeHtml(g.explain || "")}</div>
-                    </div>
-                  `;
-                })
-                .join("")}
-            </div>
-          `;
-        }
-
-        workspace.innerHTML = `
-          <div class="topic-banner">
-            <h2>${escapeHtml(topic.icon || "")} ${escapeHtml(topic.name)}</h2>
-            <p>${escapeHtml(topic.description || "")}</p>
-          </div>
-          <div class="tabs">
-            <button class="tab-btn ${activeTab === "vocab" ? "active" : ""}" data-tab="vocab">Từ vựng (${vocab.length})</button>
-            <button class="tab-btn ${activeTab === "listening" ? "active" : ""}" data-tab="listening">Luyện nghe/Nói (${listening.length})</button>
-            <button class="tab-btn ${activeTab === "grammar" ? "active" : ""}" data-tab="grammar">Ngữ pháp (${grammar.length})</button>
-          </div>
-          ${contentHtml}
-        `;
-
-        workspace.querySelectorAll(".tab-btn").forEach((b) => {
-          b.addEventListener("click", () => {
-            activeTab = b.dataset.tab;
-            renderWorkspace();
-          });
-        });
-
-        workspace.querySelectorAll(".speak-btn").forEach((b) => {
-          b.addEventListener("click", () => speak(b.dataset.speak));
-        });
-
-        workspace.querySelectorAll(".opt-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const qIdx = btn.dataset.q;
-            const chosen = Number(btn.dataset.o);
-            const ans = Number(btn.dataset.ans);
-            const siblings = workspace.querySelectorAll(`.opt-btn[data-q="${qIdx}"]`);
-
-            siblings.forEach((s, idx) => {
-              s.classList.remove("correct", "wrong");
-              if (idx === ans) s.classList.add("correct");
-              else if (idx === chosen && chosen !== ans) s.classList.add("wrong");
-            });
-
-            const expEl = document.getElementById(`explain-${qIdx}`);
-            if (expEl) expEl.classList.add("show");
-          });
-        });
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
       }
 
       function escapeHtml(str) {
@@ -759,14 +992,522 @@
           .replace(/'/g, "&#39;");
       }
 
-      searchInput.addEventListener("input", (e) => {
-        searchQuery = e.target.value.trim();
-        renderTopics();
-        renderWorkspace();
+      function getFilteredTopics() {
+        const q = searchQuery.toLowerCase();
+        return topics.filter((t) => {
+          const stageOk = activeStage === "all" || DOMAIN_META[t.domain].stage === activeStage;
+          if (!stageOk) return false;
+          if (!q) return true;
+          const hitTopic =
+            (t.name || "").toLowerCase().includes(q) ||
+            (t.description || "").toLowerCase().includes(q);
+          if (hitTopic) return true;
+          return t.vocab.some(
+            (v) =>
+              (v.word || "").toLowerCase().includes(q) ||
+              (v.meaning || "").toLowerCase().includes(q) ||
+              (v.example || "").toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function updateStats() {
+        const totalVocab = topics.reduce((acc, t) => acc + t.vocab.length, 0);
+        let mastered = 0;
+        topics.forEach((t) => {
+          t.vocab.forEach((v) => {
+            const st = progress.cards[cardKey(t.id, v.word)];
+            if (st && st.reps >= 2) mastered += 1;
+          });
+        });
+        document.getElementById("statTopics").textContent = topics.length;
+        document.getElementById("statVocab").textContent = totalVocab;
+        document.getElementById("statMastered").textContent = mastered;
+      }
+
+      function renderSidebar() {
+        const container = document.getElementById("sidebarDomains");
+        const filtered = getFilteredTopics();
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty-state">Không tìm thấy chủ đề phù hợp.</div>`;
+          return;
+        }
+
+        if (!filtered.some((t) => t.id === activeTopicId)) {
+          activeTopicId = filtered[0].id;
+          ankiIndex = 0;
+          ankiRevealed = false;
+        }
+
+        const groups = ["family_life", "society_travel", "work_tech", "communication"];
+        let html = "";
+
+        groups.forEach((dKey) => {
+          const items = filtered.filter((t) => t.domain === dKey);
+          if (!items.length) return;
+          html += `
+            <div class="domain-group">
+              <div class="domain-header">
+                <span>${DOMAIN_META[dKey].label}</span>
+                <span>${items.length}</span>
+              </div>
+              <div class="topic-list">
+                ${items
+                  .map((t) => {
+                    const active = t.id === activeTopicId ? "active" : "";
+                    return `
+                      <button class="topic-btn ${active}" data-id="${escapeHtml(t.id)}" type="button">
+                        <span class="topic-btn-main">
+                          <span>${escapeHtml(t.icon || "📘")}</span>
+                          <span class="topic-btn-name">${escapeHtml(t.name)}</span>
+                        </span>
+                        <span class="topic-btn-count">${t.vocab.length}</span>
+                      </button>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+        container.querySelectorAll(".topic-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTopicId = btn.dataset.id;
+            ankiIndex = 0;
+            ankiRevealed = false;
+            renderSidebar();
+            renderHero();
+            renderContent();
+          });
+        });
+      }
+
+      function getCurrentTopic() {
+        return topics.find((t) => t.id === activeTopicId) || topics[0] || null;
+      }
+
+      function renderHero() {
+        const hero = document.getElementById("heroCard");
+        const topic = getCurrentTopic();
+        if (!topic) {
+          hero.innerHTML = `
+            <div>
+              <h1>Chưa có dữ liệu trong data.js</h1>
+              <p>Kiểm tra lại file <code>data.js</code> có gắn <code>window.AURA_DATA.topics</code> hay chưa.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const dMeta = DOMAIN_META[topic.domain];
+        const stageText = dMeta.stage === "foundation" ? "Lộ trình: Nền tảng" : "Lộ trình: Ứng dụng";
+
+        hero.innerHTML = `
+          <div>
+            <div class="hero-meta">
+              <span class="tag">${escapeHtml(dMeta.label)}</span>
+              <span class="tag">${escapeHtml(stageText)}</span>
+            </div>
+            <h1>${escapeHtml(topic.icon || "")} ${escapeHtml(topic.name)}</h1>
+            <p>${escapeHtml(topic.description || "")}</p>
+          </div>
+          <div class="stats-strip">
+            <div class="pill">Từ: <strong>${topic.vocab.length}</strong></div>
+            <div class="pill">Nghe/Nói: <strong>${topic.listening.length}</strong></div>
+            <div class="pill">Ngữ pháp: <strong>${topic.grammar.length}</strong></div>
+          </div>
+        `;
+      }
+
+      function reviewCard(topicId, word, quality) {
+        const key = cardKey(topicId, word);
+        const prev = progress.cards[key] || { reps: 0, intervalDays: 1 };
+        let nextReps = prev.reps;
+        let nextInterval = prev.intervalDays;
+
+        if (quality === 1) {
+          nextReps = 0;
+          nextInterval = 0;
+        } else if (quality === 2) {
+          nextReps = Math.max(1, prev.reps);
+          nextInterval = 1;
+        } else if (quality === 3) {
+          nextReps = prev.reps + 1;
+          nextInterval = nextReps === 1 ? 2 : Math.round(prev.intervalDays * 2);
+        } else if (quality === 4) {
+          nextReps = prev.reps + 2;
+          nextInterval = Math.max(4, Math.round(prev.intervalDays * 2.5));
+        }
+
+        progress.cards[key] = {
+          reps: nextReps,
+          intervalDays: nextInterval,
+          lastReviewed: Date.now()
+        };
+        saveProgress();
+        updateStats();
+
+        const topic = getCurrentTopic();
+        if (topic && topic.vocab.length > 0) {
+          ankiIndex = (ankiIndex + 1) % topic.vocab.length;
+          ankiRevealed = false;
+          renderContent();
+        }
+      }
+
+      function renderAnki(topic) {
+        if (!topic.vocab.length) {
+          return `<div class="empty-state">Chủ đề này chưa có thẻ từ vựng.</div>`;
+        }
+        if (ankiIndex >= topic.vocab.length) ankiIndex = 0;
+        const item = topic.vocab[ankiIndex];
+        const st = progress.cards[cardKey(topic.id, item.word)];
+        const stateLabel = st && st.reps >= 2 ? "Đã thuộc" : st ? `Ôn lại (${st.intervalDays || 1}d)` : "Thẻ mới";
+
+        return `
+          <div class="anki-wrap">
+            <div class="anki-top">
+              <span>Thẻ ${ankiIndex + 1} / ${topic.vocab.length}</span>
+              <span>Trạng thái: <strong>${stateLabel}</strong></span>
+            </div>
+
+            <div class="anki-card" id="ankiCardBox">
+              <div>
+                <div class="anki-pos">Mặt trước · Nhấn vào thẻ để lật đáp án</div>
+                <div class="anki-word">${escapeHtml(item.word)}</div>
+                <div class="anki-ipa">${escapeHtml(item.ipa || "")}</div>
+              </div>
+
+              ${
+                ankiRevealed
+                  ? `
+                <div>
+                  <div class="anki-divider"></div>
+                  <div class="anki-meaning">${escapeHtml(item.meaning)}</div>
+                  ${item.tip ? `<div class="anki-tip">💡 Mẹo: ${escapeHtml(item.tip)}</div>` : ""}
+                  <div class="anki-ex-en">${escapeHtml(item.example || "")}</div>
+                  ${!hideVi && item.exampleVi ? `<div class="anki-ex-vi">${escapeHtml(item.exampleVi)}</div>` : ""}
+                </div>
+              `
+                  : `
+                <div style="color:var(--muted);font-size:0.86rem;margin-top:24px;">
+                  Đáp án đang ẩn — nhấn thẻ hoặc bấm "Hiện đáp án" để kiểm tra.
+                </div>
+              `
+              }
+            </div>
+
+            <div class="anki-actions-row">
+              <button class="btn-action" id="speakWordBtn" type="button">🔊 Đọc từ</button>
+              ${item.example ? `<button class="btn-action" id="speakExBtn" type="button">🔊 Đọc ví dụ</button>` : ""}
+              <button class="btn-action btn-primary" id="flipCardBtn" type="button">
+                ${ankiRevealed ? "Ẩn mặt sau" : "Hiện đáp án"}
+              </button>
+              <button class="btn-action" id="prevCardBtn" type="button">← Trước</button>
+              <button class="btn-action" id="nextCardBtn" type="button">Sau →</button>
+            </div>
+
+            ${
+              ankiRevealed
+                ? `
+              <div class="rating-bar">
+                <button class="rate-btn r1" data-q="1" type="button"><strong>Học lại</strong><span>Ngay lúc này</span></button>
+                <button class="rate-btn r2" data-q="2" type="button"><strong>Khó</strong><span>1 ngày</span></button>
+                <button class="rate-btn r3" data-q="3" type="button"><strong>Tốt</strong><span>2+ ngày</span></button>
+                <button class="rate-btn r4" data-q="4" type="button"><strong>Dễ</strong><span>4+ ngày</span></button>
+              </div>
+            `
+                : ""
+            }
+          </div>
+        `;
+      }
+
+      function renderVocabList(topic) {
+        if (!topic.vocab.length) {
+          return `<div class="empty-state">Chủ đề này chưa có từ vựng.</div>`;
+        }
+        return `
+          <div class="vocab-grid">
+            ${topic.vocab
+              .map((v) => {
+                const st = progress.cards[cardKey(topic.id, v.word)];
+                const isMastered = st && st.reps >= 2;
+                return `
+                  <article class="v-card">
+                    <div>
+                      <div class="v-top">
+                        <span class="v-word">${escapeHtml(v.word)}</span>
+                        <span class="v-ipa">${escapeHtml(v.ipa || "")}</span>
+                      </div>
+                      <div class="v-meaning ${hideMeaning ? "hidden-blur" : ""}">${escapeHtml(v.meaning)}</div>
+                      ${
+                        v.example
+                          ? `
+                        <div class="v-ex">
+                          <div>${escapeHtml(v.example)}</div>
+                          ${v.exampleVi ? `<div class="v-ex-vi ${hideVi ? "hidden-blur" : ""}">${escapeHtml(v.exampleVi)}</div>` : ""}
+                        </div>
+                      `
+                          : ""
+                      }
+                    </div>
+                    <div class="v-foot">
+                      <button class="mini-btn speak-trigger" data-text="${escapeHtml(v.word)}" type="button">🔊 Nghe</button>
+                      <span class="status-badge ${isMastered ? "mastered" : ""}">
+                        ${isMastered ? "✓ Đã thuộc" : "Đang học"}
+                      </span>
+                    </div>
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderListening(topic) {
+        if (!topic.listening.length) {
+          return `<div class="empty-state">Chủ đề này chưa có câu luyện nghe/nói.</div>`;
+        }
+        return `
+          <div class="listen-list">
+            ${topic.listening
+              .map(
+                (line, idx) => `
+              <div class="listen-row">
+                <div>
+                  <span style="color:var(--muted);font-weight:700;margin-right:8px;">#${idx + 1}</span>
+                  <span>${escapeHtml(line)}</span>
+                </div>
+                <button class="btn-action speak-trigger" data-text="${escapeHtml(line)}" type="button">🔊 Nghe câu</button>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderGrammar(topic) {
+        if (!topic.grammar.length) {
+          return `<div class="empty-state">Chủ đề này chưa có câu hỏi ngữ pháp.</div>`;
+        }
+        const saved = progress.quizScore[topic.id] || {};
+        const answeredCount = Object.keys(saved).length;
+        const correctCount = Object.values(saved).filter(Boolean).length;
+
+        return `
+          <div>
+            <div class="grammar-head">
+              <div class="pill">Điểm chủ đề: <strong>${correctCount} / ${topic.grammar.length}</strong> (Đã làm ${answeredCount})</div>
+              <button class="btn-action" id="resetQuizBtn" type="button">Làm lại bài</button>
+            </div>
+            ${topic.grammar
+              .map((g, qIdx) => {
+                const chosenSaved = saved[qIdx];
+                return `
+                  <div class="q-card">
+                    <div class="q-title">Câu ${qIdx + 1}: ${escapeHtml(g.q)}</div>
+                    <div class="q-opts">
+                      ${(g.options || [])
+                        .map((opt, oIdx) => {
+                          let cls = "q-opt";
+                          if (typeof chosenSaved === "number") {
+                            if (oIdx === g.ans) cls += " correct";
+                            else if (oIdx === chosenSaved && chosenSaved !== g.ans) cls += " wrong";
+                          }
+                          return `
+                            <button class="${cls}" data-q="${qIdx}" data-o="${oIdx}" data-ans="${g.ans}" type="button">
+                              ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+                            </button>
+                          `;
+                        })
+                        .join("")}
+                    </div>
+                    <div class="q-exp ${typeof chosenSaved === "number" ? "show" : ""}" id="qExp-${qIdx}">
+                      ${escapeHtml(g.explain || "")}
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderContent() {
+        const panel = document.getElementById("contentPanel");
+        const topic = getCurrentTopic();
+        if (!topic) {
+          panel.innerHTML = `<div class="empty-state">Không có dữ liệu để hiển thị.</div>`;
+          return;
+        }
+
+        if (activeMode === "anki") panel.innerHTML = renderAnki(topic);
+        else if (activeMode === "vocab") panel.innerHTML = renderVocabList(topic);
+        else if (activeMode === "listening") panel.innerHTML = renderListening(topic);
+        else if (activeMode === "grammar") panel.innerHTML = renderGrammar(topic);
+
+        const ankiBox = document.getElementById("ankiCardBox");
+        if (ankiBox) {
+          ankiBox.addEventListener("click", () => {
+            ankiRevealed = !ankiRevealed;
+            renderContent();
+          });
+        }
+
+        const flipBtn = document.getElementById("flipCardBtn");
+        if (flipBtn) {
+          flipBtn.addEventListener("click", () => {
+            ankiRevealed = !ankiRevealed;
+            renderContent();
+          });
+        }
+
+        const speakWordBtn = document.getElementById("speakWordBtn");
+        if (speakWordBtn) {
+          speakWordBtn.addEventListener("click", () => speak(topic.vocab[ankiIndex].word));
+        }
+
+        const speakExBtn = document.getElementById("speakExBtn");
+        if (speakExBtn) {
+          speakExBtn.addEventListener("click", () => speak(topic.vocab[ankiIndex].example));
+        }
+
+        const prevBtn = document.getElementById("prevCardBtn");
+        if (prevBtn) {
+          prevBtn.addEventListener("click", () => {
+            ankiIndex = (ankiIndex - 1 + topic.vocab.length) % topic.vocab.length;
+            ankiRevealed = false;
+            renderContent();
+          });
+        }
+
+        const nextBtn = document.getElementById("nextCardBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            ankiIndex = (ankiIndex + 1) % topic.vocab.length;
+            ankiRevealed = false;
+            renderContent();
+          });
+        }
+
+        panel.querySelectorAll(".rate-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const q = Number(btn.dataset.q);
+            reviewCard(topic.id, topic.vocab[ankiIndex].word, q);
+          });
+        });
+
+        panel.querySelectorAll(".speak-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => speak(btn.dataset.text));
+        });
+
+        panel.querySelectorAll(".q-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.dataset.q);
+            const chosen = Number(btn.dataset.o);
+            const ans = Number(btn.dataset.ans);
+            progress.quizScore[topic.id] = progress.quizScore[topic.id] || {};
+            progress.quizScore[topic.id][qIdx] = chosen;
+            saveProgress();
+            renderContent();
+          });
+        });
+
+        const resetQuizBtn = document.getElementById("resetQuizBtn");
+        if (resetQuizBtn) {
+          resetQuizBtn.addEventListener("click", () => {
+            delete progress.quizScore[topic.id];
+            saveProgress();
+            renderContent();
+          });
+        }
+      }
+
+      document.querySelectorAll(".stage-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeStage = btn.dataset.stage;
+          document.querySelectorAll(".stage-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("stageDesc").textContent = STAGE_DESC[activeStage] || "";
+          renderSidebar();
+          renderHero();
+          renderContent();
+        });
       });
 
-      renderTopics();
-      renderWorkspace();
+      document.querySelectorAll(".mode-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeMode = tab.dataset.mode;
+          document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          renderContent();
+        });
+      });
+
+      const toggleMeaningBtn = document.getElementById("toggleMeaningBtn");
+      toggleMeaningBtn.addEventListener("click", () => {
+        hideMeaning = !hideMeaning;
+        toggleMeaningBtn.classList.toggle("on", hideMeaning);
+        renderContent();
+      });
+
+      const toggleViBtn = document.getElementById("toggleViBtn");
+      toggleViBtn.addEventListener("click", () => {
+        hideVi = !hideVi;
+        toggleViBtn.classList.toggle("on", hideVi);
+        renderContent();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderSidebar();
+        renderHero();
+        renderContent();
+      });
+
+      const installModal = document.getElementById("installModal");
+      const directInstallBtn = document.getElementById("directInstallBtn");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        directInstallBtn.style.display = "block";
+      });
+
+      document.getElementById("openInstallBtn").addEventListener("click", () => {
+        installModal.classList.add("open");
+        installModal.setAttribute("aria-hidden", "false");
+      });
+
+      function closeInstallModal() {
+        installModal.classList.remove("open");
+        installModal.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("closeInstallBtn").addEventListener("click", closeInstallModal);
+      installModal.addEventListener("click", (e) => {
+        if (e.target === installModal) closeInstallModal();
+      });
+
+      directInstallBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        directInstallBtn.style.display = "none";
+        closeInstallModal();
+      });
+
+      updateStats();
+      renderSidebar();
+      renderHero();
+      renderContent();
     })();
   </script>
 </body>
