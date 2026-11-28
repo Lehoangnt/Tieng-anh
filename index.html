@@ -1,65 +1,664 @@
-A
-AURA English
-LEARN · PRACTICE · MASTER
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURA English — Learn · Practice · Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0a101d;
+      --bg-card: #131c2e;
+      --bg-card-hover: #19243b;
+      --bg-featured: linear-gradient(145deg, #13283c 0%, #101b2e 100%);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.25);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-sky: #38bdf8;
+      --accent-btn: #60c5f8;
+      --accent-btn-text: #061320;
+    }
 
-☰
-A
-YOUR PERSONAL ENGLISH STUDIO
-Chào mừng đến với AURA 👋
-Học một chút mỗi ngày. Tiến bộ từng bước.
-Từ đã ghi nhớ
-📚
-0
-Tiếp tục xây vốn từ
-Chuỗi ngày học
-🔥
-0
-Ngày liên tiếp
-Bài luyện tập
-✍️
-0
-Tổng lượt hoàn thành
-Kho nội dung
-🧠
-0
-Từ, câu và câu hỏi
-BÀI HỌC ĐỀ XUẤT
-20 phút tiếng Anh mỗi ngày
-Bắt đầu với từ vựng thiết yếu, luyện nghe câu ngắn và kiểm tra khả năng ghi nhớ. AURA sẽ lưu tiến độ trên thiết bị của bạn.
-Bắt đầu học →
-THÓI QUEN HỌC
-0 🔥
-Ngày học liên tiếp
-Học theo kỹ năng
-Chọn một hoạt động
-📚
-Từ vựng
-Học theo chủ đề & cấp độ
-✍️
-Ngữ pháp
-Quy tắc và bài tập
-🎧
-Nghe hiểu
-Nghe câu tiếng Anh
-🗣️
-Phát âm
-IPA và luyện âm
-🎙️
-Luyện nói
-Nói và nhận diện giọng
-🧠
-Ôn tập thông minh
-Ghi nhớ theo lịch lặp lại
-Tiếp tục học
-Xem kho từ →
-AURA English · Phiên bản nền tảng 2.0 · Dữ liệu học tập lưu trên thiết bị
-⌂
-Home
-📚
-Từ vựng
-🧠
-Ôn tập
-🎧
-Nghe
-📈
-Tiến độ
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(circle at 90% 8%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 88px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #67d4fc 0%, #38bdf8 100%);
+      color: #061320;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+      max-width: 110px;
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-size: 13px;
+      width: 100%;
+      max-width: 165px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-box:focus {
+      border-color: var(--accent-sky);
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Hero Welcome */
+    .hero {
+      padding: 24px 0 20px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-sky);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Stats Grid 2x2 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 118px;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .stat-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 10px 0 4px;
+      line-height: 1.1;
+    }
+
+    .stat-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Featured Lesson Card */
+    .featured-card {
+      background: var(--bg-featured);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .featured-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-sky);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .featured-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .featured-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent-btn);
+      color: var(--accent-btn-text);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Habit Strip */
+    .habit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .habit-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .habit-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .habit-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .habit-streak {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    /* Skills Section */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .skill-card:hover, .skill-card:active {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+    }
+
+    .skill-icon {
+      font-size: 20px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .skill-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .skill-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Quick Links */
+    .quick-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 10px 0 20px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 16, 29, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      z-index: 100;
+    }
+
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div class="brand-info">
+          <span class="brand-name">AURA English</span>
+          <span class="brand-tagline">LEARN · PRACTICE · MASTER</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <input type="text" id="searchInput" class="search-box" placeholder="Tìm từ vựng, chủ đề" />
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">≡</button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-eyebrow">YOUR PERSONAL ENGLISH STUDIO</div>
+      <h1 class="hero-title">Chào mừng đến với AURA 👋</h1>
+      <p class="hero-subtitle">Học một chút mỗi ngày. Tiến bộ từng bước.</p>
+    </section>
+
+    <!-- Stats 2x2 Grid -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Từ đã ghi nhớ</span>
+          <span class="stat-icon">📚</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statWords">0</div>
+          <div class="stat-desc">Tiếp tục xây vốn từ</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Chuỗi ngày học</span>
+          <span class="stat-icon">🔥</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-desc">Ngày liên tiếp</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Bài luyện tập</span>
+          <span class="stat-icon">✍️</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statLessons">0</div>
+          <div class="stat-desc">Tổng lượt hoàn thành</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Kho nội dung</span>
+          <span class="stat-icon">🧠</span>
+        </div>
+        <div>
+          <div class="stat-value" id="statLibrary">0</div>
+          <div class="stat-desc">Từ, câu và câu hỏi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Lesson -->
+    <section class="featured-card">
+      <div class="featured-badge">BÀI HỌC ĐỀ XUẤT</div>
+      <h2 class="featured-title">20 phút tiếng Anh mỗi ngày</h2>
+      <p class="featured-desc">
+        Bắt đầu với từ vựng thiết yếu, luyện nghe câu ngắn và kiểm tra khả năng ghi nhớ. AURA sẽ lưu tiến độ trên thiết bị của bạn.
+      </p>
+      <button class="btn-primary" id="startLearningBtn">Bắt đầu học →</button>
+    </section>
+
+    <!-- Habit Bar -->
+    <section class="habit-card">
+      <div class="habit-left">
+        <span class="habit-tag">THÓI QUEN HỌC</span>
+        <span class="habit-sub">Ngày học liên tiếp</span>
+      </div>
+      <div class="habit-streak"><span id="habitStreakNum">0</span> 🔥</div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section>
+      <div class="section-header">
+        <h3 class="section-title">Học theo kỹ năng</h3>
+        <span class="section-hint">Chọn một hoạt động</span>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <div class="skill-card" data-skill="vocabulary">
+          <span class="skill-icon">📚</span>
+          <div class="skill-name">Từ vựng</div>
+          <div class="skill-desc">Học theo chủ đề & cấp độ</div>
+        </div>
+
+        <div class="skill-card" data-skill="grammar">
+          <span class="skill-icon">✍️</span>
+          <div class="skill-name">Ngữ pháp</div>
+          <div class="skill-desc">Quy tắc và bài tập</div>
+        </div>
+
+        <div class="skill-card" data-skill="listening">
+          <span class="skill-icon">🎧</span>
+          <div class="skill-name">Nghe hiểu</div>
+          <div class="skill-desc">Nghe câu tiếng Anh</div>
+        </div>
+
+        <div class="skill-card" data-skill="pronunciation">
+          <span class="skill-icon">🗣️</span>
+          <div class="skill-name">Phát âm</div>
+          <div class="skill-desc">IPA và luyện âm</div>
+        </div>
+
+        <div class="skill-card" data-skill="speaking">
+          <span class="skill-icon">🎙️</span>
+          <div class="skill-name">Luyện nói</div>
+          <div class="skill-desc">Nói và nhận diện giọng</div>
+        </div>
+
+        <div class="skill-card" data-skill="review">
+          <span class="skill-icon">🧠</span>
+          <div class="skill-name">Ôn tập thông minh</div>
+          <div class="skill-desc">Ghi nhớ theo lịch lặp lại</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+      <button class="btn-secondary" id="continueBtn">Tiếp tục học</button>
+      <button class="btn-secondary" id="vocabBankBtn">Xem kho từ →</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      AURA English · Phiên bản nền tảng 2.0 · Dữ liệu học tập lưu trên thiết bị
+    </footer>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="vocab">
+        <span class="nav-icon">📚</span>
+        <span>Từ vựng</span>
+      </button>
+      <button class="nav-item" data-tab="review">
+        <span class="nav-icon">🧠</span>
+        <span>Ôn tập</span>
+      </button>
+      <button class="nav-item" data-tab="listen">
+        <span class="nav-icon">🎧</span>
+        <span>Nghe</span>
+      </button>
+      <button class="nav-item" data-tab="progress">
+        <span class="nav-icon">📈</span>
+        <span>Tiến độ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Optional external data.js (nếu có sẽ tự nạp, nếu không có vẫn chạy mặc định không lỗi) -->
+  <script src="./data.js" onerror="console.log('Chạy chế độ dữ liệu mặc định')"></script>
+  <script>
+    // Khởi tạo dữ liệu từ localStorage hoặc data.js nếu có
+    const defaultStats = {
+      words: 0,
+      streak: 0,
+      lessons: 0,
+      library: Array.isArray(window.AURA_DATA) ? window.AURA_DATA.length : 0
+    };
+
+    const savedStats = JSON.parse(localStorage.getItem('aura_stats')) || defaultStats;
+
+    function renderStats() {
+      document.getElementById('statWords').textContent = savedStats.words;
+      document.getElementById('statStreak').textContent = savedStats.streak;
+      document.getElementById('habitStreakNum').textContent = savedStats.streak;
+      document.getElementById('statLessons').textContent = savedStats.lessons;
+      document.getElementById('statLibrary').textContent = savedStats.library;
+    }
+
+    // Xử lý chuyển tab thanh điều hướng dưới
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Tương tác cơ bản để kiểm tra lưu tiến độ
+    document.getElementById('startLearningBtn').addEventListener('click', () => {
+      alert('Sẵn sàng bắt đầu bài học 20 phút hôm nay!');
+    });
+
+    renderStats();
+  </script>
+</body>
+</html>
