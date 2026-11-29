@@ -746,7 +746,7 @@
       <div class="featured-badge">BÀI HỌC ĐỀ XUẤT</div>
       <h2 class="featured-title">20 phút tiếng Anh mỗi ngày</h2>
       <p class="featured-desc">
-        Luyện chọn nghĩa, gõ từ tiếng Anh, nghe phát âm với 5 tim và thưởng XP từng chặng. Tiến độ được lưu trực tiếp trên thiết bị.
+        Mỗi kỹ năng có dạng bài riêng biệt: Từ vựng, Ngữ pháp, Nghe hiểu, Phát âm, Luyện nói và Ôn tập thông minh.
       </p>
       <button class="btn-primary" id="startLearningBtn">Bắt đầu học →</button>
     </section>
@@ -764,7 +764,7 @@
     <section>
       <div class="section-header">
         <h3 class="section-title">Học theo kỹ năng</h3>
-        <span class="section-hint">Chọn một hoạt động</span>
+        <span class="section-hint">Mỗi kỹ năng 1 dạng bài riêng</span>
       </div>
 
       <div class="skills-grid" id="skillsGrid">
@@ -777,31 +777,31 @@
         <div class="skill-card" data-mode="grammar">
           <span class="skill-icon">✍️</span>
           <div class="skill-name">Ngữ pháp</div>
-          <div class="skill-desc">Luyện câu hỏi & gõ câu chuẩn</div>
+          <div class="skill-desc">Hoàn thiện câu & quy tắc</div>
         </div>
 
         <div class="skill-card" data-mode="listening">
           <span class="skill-icon">🎧</span>
           <div class="skill-name">Nghe hiểu</div>
-          <div class="skill-desc">Nghe tiếng Anh & gõ lại từ/câu</div>
+          <div class="skill-desc">Nghe ẩn chữ & chép chính tả</div>
         </div>
 
         <div class="skill-card" data-mode="pronunciation">
           <span class="skill-icon">🗣️</span>
           <div class="skill-name">Phát âm</div>
-          <div class="skill-desc">IPA, nghe chậm/nhanh & đọc mẫu</div>
+          <div class="skill-desc">Phân tích IPA & nghe mẫu</div>
         </div>
 
         <div class="skill-card" data-mode="speaking">
           <span class="skill-icon">🎙️</span>
           <div class="skill-name">Luyện nói</div>
-          <div class="skill-desc">Đọc to & kiểm tra giọng nói</div>
+          <div class="skill-desc">Bật micro đọc to & chấm khớp</div>
         </div>
 
         <div class="skill-card" data-mode="review">
           <span class="skill-icon">🧠</span>
           <div class="skill-name">Ôn tập thông minh</div>
-          <div class="skill-desc">Ôn lại từ chưa thuộc & hồi tim</div>
+          <div class="skill-desc">Ưu tiên từ chưa nhớ / làm sai</div>
         </div>
       </div>
     </section>
@@ -938,6 +938,7 @@
       stepIndex: 0,
       selectedChoice: '',
       typedAnswer: '',
+      spokenText: '',
       showLetterHint: false,
       checked: false,
       isCorrect: false,
@@ -947,6 +948,7 @@
       speechRate: 1.0,
       hearts: Number(localStorage.getItem('aura_hearts') ?? MAX_HEARTS),
       learnedIds: JSON.parse(localStorage.getItem('aura_learned_ids') || '[]'),
+      weakIds: JSON.parse(localStorage.getItem('aura_weak_ids') || '[]'),
       lessonsDone: Number(localStorage.getItem('aura_lessons_done') || 0),
       xp: Number(localStorage.getItem('aura_xp') || 0),
       streak: Number(localStorage.getItem('aura_streak') || 0),
@@ -970,6 +972,7 @@
     function saveStats() {
       localStorage.setItem('aura_hearts', String(state.hearts));
       localStorage.setItem('aura_learned_ids', JSON.stringify(state.learnedIds));
+      localStorage.setItem('aura_weak_ids', JSON.stringify(state.weakIds));
       localStorage.setItem('aura_lessons_done', String(state.lessonsDone));
       localStorage.setItem('aura_xp', String(state.xp));
       localStorage.setItem('aura_streak', String(state.streak));
@@ -997,11 +1000,19 @@
       window.speechSynthesis.speak(u);
     }
 
+    function cleanCompare(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[.,!?;:'"()\-]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function getPool() {
       let pool = ALL_ITEMS;
       if (state.mode === 'review') {
-        const unlearned = pool.filter(x => !state.learnedIds.includes(x.id));
-        if (unlearned.length > 0) pool = unlearned;
+        const priority = pool.filter(x => state.weakIds.includes(x.id) || !state.learnedIds.includes(x.id));
+        if (priority.length > 0) pool = priority;
       }
       if (state.search.trim()) {
         const q = state.search.trim().toLowerCase();
@@ -1024,37 +1035,12 @@
       return units.length > 0 ? units : [FALLBACK_ITEMS];
     }
 
-    function getExerciseKind(stepIdx) {
-      if (state.mode === 'listening') {
-        return stepIdx % 2 === 0 ? 'listen-type' : 'listen-choice';
-      }
-      if (state.mode === 'grammar') {
-        return stepIdx % 2 === 1 ? 'type-en' : 'choice-vi';
-      }
-      if (state.mode === 'pronunciation' || state.mode === 'speaking') {
-        return 'choice-vi';
-      }
-      // Từ vựng & Ôn tập: xen kẽ chọn nghĩa (bước 0,1,3,4) và gõ từ tiếng Anh (bước 2,5)
-      return (stepIdx === 2 || stepIdx === 5) ? 'type-en' : 'choice-vi';
-    }
-
-    function cleanCompare(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[.,!?;:'"()\-]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function buildChoices(correctMeaning, currentItem, allPool) {
+    function buildMeaningChoices(correctMeaning, currentItem, allPool) {
       const choices = [correctMeaning];
-      const candidates = allPool
-        .filter(x => x.id !== currentItem.id && x.meaning && !choices.includes(x.meaning));
+      const candidates = allPool.filter(x => x.id !== currentItem.id && x.meaning && !choices.includes(x.meaning));
       for (let i = 0; i < candidates.length && choices.length < 4; i++) {
         const pick = candidates[(currentItem.id.length * 7 + i * 13 + state.stepIndex * 5) % candidates.length];
-        if (pick && !choices.includes(pick.meaning)) {
-          choices.push(pick.meaning);
-        }
+        if (pick && !choices.includes(pick.meaning)) choices.push(pick.meaning);
       }
       const fallbackPool = ['đồng ý, chấp thuận', 'thay đổi, biến đổi', 'quyết định, xác định', 'khám phá, tìm hiểu'];
       for (const fb of fallbackPool) {
@@ -1062,6 +1048,39 @@
         if (!choices.includes(fb)) choices.push(fb);
       }
       return choices.sort((a, b) => a.localeCompare(b));
+    }
+
+    function buildGrammarTask(item, pool) {
+      const baseSentence = item.example && item.example.includes(' ')
+        ? item.example
+        : `We practice the word ${item.word} every day.`;
+      const words = baseSentence.replace(/[.,!?]/g, '').split(/\s+/).filter(Boolean);
+      const targetWord = words.find(w => cleanCompare(w) === cleanCompare(item.word)) || words[0] || item.word;
+      const maskedSentence = baseSentence.replace(new RegExp(`\\b${targetWord}\\b`, 'i'), '_____');
+
+      const distractors = pool
+        .filter(x => x.id !== item.id && x.word && !x.word.includes(' '))
+        .slice(0, 15)
+        .map(x => x.word);
+      const options = [targetWord];
+      for (let i = 0; i < distractors.length && options.length < 4; i++) {
+        const d = distractors[(state.stepIndex * 3 + i * 5) % distractors.length];
+        if (d && !options.some(o => cleanCompare(o) === cleanCompare(d))) {
+          options.push(d);
+        }
+      }
+      while (options.length < 4) {
+        const extras = ['is', 'are', 'can', 'will'];
+        const ex = extras[options.length % extras.length];
+        if (!options.includes(ex)) options.push(ex);
+      }
+
+      return {
+        maskedSentence,
+        correctWord: targetWord,
+        options: options.sort((a, b) => a.localeCompare(b)),
+        explanation: `Điền "${targetWord}" (${item.meaning}) để câu hoàn chỉnh: "${baseSentence}"`
+      };
     }
 
     function renderPathStrip(units) {
@@ -1076,17 +1095,23 @@
       strip.querySelectorAll('.path-node').forEach(btn => {
         btn.addEventListener('click', () => {
           state.unitIndex = Number(btn.dataset.unit);
-          state.stepIndex = 0;
-          state.selectedChoice = '';
-          state.typedAnswer = '';
-          state.showLetterHint = false;
-          state.checked = false;
+          resetStepState();
           state.finishedUnit = false;
           state.sessionXp = 0;
           renderLesson();
           scrollToStudio();
         });
       });
+    }
+
+    function resetStepState() {
+      state.stepIndex = 0;
+      state.selectedChoice = '';
+      state.typedAnswer = '';
+      state.spokenText = '';
+      state.showLetterHint = false;
+      state.checked = false;
+      state.isCorrect = false;
     }
 
     function renderProgressBar(current, total) {
@@ -1102,7 +1127,7 @@
         <div class="question-box" style="text-align:center;">
           <div class="question-prompt" style="color:#ff7b7b;">HẾT TIM RỒI 💔</div>
           <div class="target-phrase">0 / ${MAX_HEARTS} ❤️</div>
-          <div class="target-ipa">Bạn đã dùng hết 5 tim. Hồi tim miễn phí bằng 1 lượt ôn tập hoặc làm lại chặng này nhé!</div>
+          <div class="target-ipa">Bạn đã hết 5 tim. Hồi tim miễn phí để tiếp tục luyện tập nhé!</div>
           <div class="action-row" style="margin-top:14px;">
             <button class="btn-secondary" id="refillHeartsBtn">❤️ Hồi đầy 5 tim</button>
             <button class="btn-duo" id="retryUnitAfterHeartBtn">Làm lại chặng →</button>
@@ -1118,11 +1143,7 @@
 
       document.getElementById('retryUnitAfterHeartBtn').addEventListener('click', () => {
         state.hearts = MAX_HEARTS;
-        state.stepIndex = 0;
-        state.selectedChoice = '';
-        state.typedAnswer = '';
-        state.showLetterHint = false;
-        state.checked = false;
+        resetStepState();
         state.finishedUnit = false;
         state.sessionXp = 0;
         saveStats();
@@ -1142,12 +1163,12 @@
         <div class="question-box">
           <div class="question-prompt">HỒ SƠ HỌC TẬP</div>
           <div class="target-phrase">⚡ ${state.xp} XP · ❤️ ${state.hearts}/${MAX_HEARTS}</div>
-          <div class="target-ipa">Từ đã nhớ: <strong>${learned}</strong> / ${total} (${pct}%) · Bài đã xong: <strong>${state.lessonsDone}</strong> · Chuỗi: <strong>${state.streak}</strong> ngày</div>
+          <div class="target-ipa">Từ đã nhớ: <strong>${learned}</strong> / ${total} (${pct}%) · Cần ôn: <strong>${state.weakIds.length}</strong> · Bài xong: <strong>${state.lessonsDone}</strong> · Chuỗi: <strong>${state.streak}</strong> ngày</div>
           <div class="action-row">
             <button class="btn-secondary" id="restoreHeartProfileBtn">❤️ Hồi đầy tim</button>
             <button class="btn-secondary" id="wipeDataBtn">Xóa dữ liệu lưu</button>
           </div>
-          <button class="btn-duo" id="backToPathBtn" style="margin-top:10px;">← Quay lại lộ trình học</button>
+          <button class="btn-duo" id="backToPathBtn" style="margin-top:10px;">← Quay lại học</button>
         </div>
       `;
 
@@ -1157,19 +1178,19 @@
         renderProgressView();
       });
 
-      document.getElementById('backToPathBtn').addEventListener('click', () => {
-        setMode('vocabulary', true);
-      });
+      document.getElementById('backToPathBtn').addEventListener('click', () => setMode('vocabulary', true));
 
       document.getElementById('wipeDataBtn').addEventListener('click', () => {
         state.hearts = MAX_HEARTS;
         state.learnedIds = [];
+        state.weakIds = [];
         state.lessonsDone = 0;
         state.xp = 0;
         state.streak = 0;
         state.lastActiveDay = '';
         localStorage.removeItem('aura_hearts');
         localStorage.removeItem('aura_learned_ids');
+        localStorage.removeItem('aura_weak_ids');
         localStorage.removeItem('aura_lessons_done');
         localStorage.removeItem('aura_xp');
         localStorage.removeItem('aura_streak');
@@ -1184,20 +1205,16 @@
         <div class="question-box" style="text-align:center;">
           <div class="question-prompt">HOÀN THÀNH CHẶNG HỌC</div>
           <div class="target-phrase">🎉 Tuyệt vời!</div>
-          <div class="target-ipa">Bạn nhận <strong>+${state.sessionXp} XP</strong> · Còn lại <strong>❤️ ${state.hearts}</strong> tim (${unitItems.length} câu/từ).</div>
+          <div class="target-ipa">Bạn nhận <strong>+${state.sessionXp} XP</strong> · Còn <strong>❤️ ${state.hearts}</strong> tim (${unitItems.length} câu/từ).</div>
           <div class="action-row" style="margin-top:14px;">
-            <button class="btn-secondary" id="replayUnitBtn">Học lại chặng này</button>
+            <button class="btn-secondary" id="replayUnitBtn">Học lại chặng</button>
             <button class="btn-duo" id="nextUnitBtn">Chặng tiếp theo →</button>
           </div>
         </div>
       `;
 
       document.getElementById('replayUnitBtn').addEventListener('click', () => {
-        state.stepIndex = 0;
-        state.selectedChoice = '';
-        state.typedAnswer = '';
-        state.showLetterHint = false;
-        state.checked = false;
+        resetStepState();
         state.finishedUnit = false;
         state.sessionXp = 0;
         renderLesson();
@@ -1205,15 +1222,32 @@
 
       document.getElementById('nextUnitBtn').addEventListener('click', () => {
         state.unitIndex += 1;
-        state.stepIndex = 0;
-        state.selectedChoice = '';
-        state.typedAnswer = '';
-        state.showLetterHint = false;
-        state.checked = false;
+        resetStepState();
         state.finishedUnit = false;
         state.sessionXp = 0;
         renderLesson();
       });
+    }
+
+    function evaluateResult(isCorrect, item, correctDisplay, detailText) {
+      state.checked = true;
+      state.isCorrect = isCorrect;
+      state.lastDetail = detailText;
+      markActiveDay();
+
+      if (isCorrect) {
+        state.xp += 10;
+        state.sessionXp += 10;
+        state.weakIds = state.weakIds.filter(id => id !== item.id);
+        if (!state.learnedIds.includes(item.id)) state.learnedIds.push(item.id);
+        speakText(item.word, 1.0);
+      } else {
+        state.hearts = Math.max(0, state.hearts - 1);
+        if (!state.weakIds.includes(item.id)) state.weakIds.push(item.id);
+      }
+
+      saveStats();
+      renderLesson();
     }
 
     function renderLesson() {
@@ -1243,145 +1277,249 @@
       const item = unitItems[safeStep];
       renderProgressBar(safeStep, unitItems.length);
 
-      const kind = getExerciseKind(safeStep);
-      const isTyping = kind === 'type-en' || kind === 'listen-type';
-      const choices = isTyping ? [] : buildChoices(item.meaning, item, pool);
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let bodyHtml = '';
+      let onCheck = null;
 
-      let promptLabel = 'CHỌN NGHĨA ĐÚNG';
-      let headline = item.word;
-      let subline = item.ipa || '';
-
-      if (kind === 'type-en') {
-        promptLabel = 'GÕ TỪ TIẾNG ANH TƯƠNG ỨNG';
-        headline = item.meaning;
-        subline = state.showLetterHint
-          ? `Gợi ý: ${item.word[0]}${'_'.repeat(Math.max(1, item.word.length - 1))} (${item.word.length} ký tự)`
-          : `Chủ đề: ${item.topic}`;
-      } else if (kind === 'listen-type') {
-        promptLabel = 'NGHE VÀ GÕ LẠI TIẾNG ANH';
-        headline = state.checked ? item.word : '🎧 Bấm "Nghe" rồi gõ từ bạn nghe được';
-        subline = state.checked ? (item.ipa || item.meaning) : `Nghĩa gợi ý: ${item.meaning}`;
-      } else if (kind === 'listen-choice') {
-        promptLabel = 'NGHE VÀ CHỌN NGHĨA';
-        headline = state.checked ? item.word : '🎧 Nghe âm thanh rồi chọn nghĩa đúng';
-        subline = item.ipa || '';
+      if (state.mode === 'grammar') {
+        const gTask = buildGrammarTask(item, pool);
+        bodyHtml = `
+          <div class="question-prompt">✍️ NGỮ PHÁP · ĐIỀN TỪ VÀO CÂU</div>
+          <div class="target-phrase">"${gTask.maskedSentence}"</div>
+          <div class="target-ipa">Nghĩa từ khóa: <strong>${item.meaning}</strong> · Chủ đề: ${item.topic}</div>
+          <div class="choice-grid">
+            ${gTask.options.map(opt => {
+              let cls = 'choice-btn';
+              if (state.checked) {
+                if (cleanCompare(opt) === cleanCompare(gTask.correctWord)) cls += ' correct';
+                else if (opt === state.selectedChoice) cls += ' wrong';
+              } else if (opt === state.selectedChoice) {
+                cls += ' selected';
+              }
+              return `<button class="${cls}" data-choice="${opt.replace(/"/g, '&quot;')}">${opt}</button>`;
+            }).join('')}
+          </div>
+        `;
+        onCheck = () => {
+          const picked = state.selectedChoice || gTask.options[0];
+          const ok = cleanCompare(picked) === cleanCompare(gTask.correctWord);
+          evaluateResult(ok, item, gTask.correctWord, gTask.explanation);
+        };
+      } else if (state.mode === 'listening') {
+        const listenTarget = item.example && item.example.split(' ').length >= 3 ? item.example : item.word;
+        bodyHtml = `
+          <div class="question-prompt">🎧 NGHE HIỂU · CHÉP CHÍNH TẢ</div>
+          <div class="target-phrase">${state.checked ? `"${listenTarget}"` : '🎧 Nhấn nghe & gõ lại tiếng Anh'}</div>
+          <div class="target-ipa">${state.checked ? `${item.word} (${item.ipa || 'IPA'}) — ${item.meaning}` : `Tốc độ: ${state.speechRate}x · Chủ đề: ${item.topic}`}</div>
+          <div class="action-row" style="margin-bottom:8px;">
+            <button class="btn-secondary" id="listenNormalBtn">🔊 Nghe chuẩn</button>
+            <button class="btn-secondary" id="listenSlowBtn">🐢 Nghe chậm (0.75x)</button>
+          </div>
+          <input
+            type="text"
+            id="typingBox"
+            class="typing-input"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Gõ từ hoặc câu tiếng Anh bạn nghe được..."
+            value="${state.typedAnswer.replace(/"/g, '&quot;')}"
+            ${state.checked ? 'disabled' : ''}
+          />
+        `;
+        onCheck = () => {
+          const typedClean = cleanCompare(state.typedAnswer);
+          const sentenceClean = cleanCompare(listenTarget);
+          const wordClean = cleanCompare(item.word);
+          if (!typedClean) {
+            document.getElementById('typingBox')?.focus();
+            return;
+          }
+          const ok = typedClean === sentenceClean || typedClean === wordClean || (typedClean.length >= 3 && sentenceClean.includes(typedClean) && typedClean.length >= Math.floor(wordClean.length * 0.8));
+          evaluateResult(ok, item, listenTarget, `Nghĩa tiếng Việt: ${item.meaning}`);
+        };
+      } else if (state.mode === 'pronunciation') {
+        const syllables = item.word.includes(' ') ? item.word : item.word.replace(/([aiouy]+)/gi, '$1·').replace(/·+$/, '');
+        bodyHtml = `
+          <div class="question-prompt">🗣️ PHÁT ÂM · IPA & NHỊP ĐỌC</div>
+          <div class="target-phrase">${item.word}</div>
+          <div class="target-ipa">IPA: <strong>${item.ipa || 'Chưa có phiên âm'}</strong> · Âm tiết: <strong>${syllables}</strong></div>
+          <div class="target-ipa" style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;">"${item.example}"</div>
+          <div class="action-row" style="margin-bottom:8px;">
+            <button class="btn-secondary" id="pronAudioBtn">🔊 Đọc mẫu (${state.speechRate}x)</button>
+            <button class="btn-secondary" id="pronSpeedBtn">Đổi tốc độ</button>
+          </div>
+          <div class="choice-grid">
+            ${buildMeaningChoices(item.meaning, item, pool).map(ch => {
+              let cls = 'choice-btn';
+              if (state.checked) {
+                if (ch === item.meaning) cls += ' correct';
+                else if (ch === state.selectedChoice) cls += ' wrong';
+              } else if (ch === state.selectedChoice) {
+                cls += ' selected';
+              }
+              return `<button class="${cls}" data-choice="${ch.replace(/"/g, '&quot;')}">${ch}</button>`;
+            }).join('')}
+          </div>
+        `;
+        onCheck = () => {
+          const picked = state.selectedChoice || buildMeaningChoices(item.meaning, item, pool)[0];
+          evaluateResult(picked === item.meaning, item, item.meaning, `Ví dụ: "${item.example}"`);
+        };
       } else if (state.mode === 'speaking') {
-        promptLabel = 'ĐỌC TO & CHỌN NGHĨA';
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        bodyHtml = `
+          <div class="question-prompt">🎙️ LUYỆN NÓI · ĐỌC TO TIẾNG ANH</div>
+          <div class="target-phrase">${item.word}</div>
+          <div class="target-ipa">${item.ipa || ''} · Nghĩa: ${item.meaning}</div>
+          <div class="target-ipa" style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;">Đọc to: "${item.example}"</div>
+          <div class="action-row" style="margin-bottom:8px;">
+            <button class="btn-secondary" id="speakModelBtn">🔊 Nghe mẫu</button>
+            <button class="btn-secondary" id="speakMicBtn">🎙️ Bật micro nói</button>
+          </div>
+          <div id="spokenReadout" class="target-ipa" style="background:rgba(56,189,248,0.08);padding:10px;border-radius:12px;">
+            ${state.spokenText ? `Giọng nhận diện: "<strong>${state.spokenText}</strong>"` : (SpeechRec ? 'Bấm "Bật micro nói" và đọc rõ từ/câu trên màn hình.' : 'Trình duyệt không hỗ trợ micro trực tiếp — bấm "Nghe mẫu" rồi bấm Kiểm tra để ghi nhận luyện nói.')}
+          </div>
+        `;
+        onCheck = () => {
+          const spokenClean = cleanCompare(state.spokenText);
+          const wordClean = cleanCompare(item.word);
+          const exClean = cleanCompare(item.example);
+          const ok = !SpeechRec
+            ? true
+            : Boolean(spokenClean && (spokenClean.includes(wordClean) || exClean.includes(spokenClean)));
+          evaluateResult(ok, item, item.word, `Nghĩa: ${item.meaning} · Ví dụ: "${item.example}"`);
+        };
+      } else {
+        // Từ vựng (vocabulary) & Ôn tập thông minh (review): xen kẽ chọn nghĩa và gõ từ
+        const useTyping = state.mode === 'vocabulary' && (safeStep === 2 || safeStep === 5);
+        const modeTag = state.mode === 'review' ? '🧠 ÔN TẬP THÔNG MINH' : '📚 TỪ VỰNG';
+
+        if (useTyping) {
+          bodyHtml = `
+            <div class="question-prompt">${modeTag} · GÕ TỪ TIẾNG ANH</div>
+            <div class="target-phrase">${item.meaning}</div>
+            <div class="target-ipa">${state.showLetterHint ? `Gợi ý: ${item.word[0]}${'_'.repeat(Math.max(1, item.word.length - 1))}` : `Chủ đề: ${item.topic}`}</div>
+            <div class="action-row" style="margin-bottom:8px;">
+              <button class="btn-secondary" id="vocabHintBtn">${state.showLetterHint ? 'Ẩn gợi ý' : '💡 Gợi ý chữ đầu'}</button>
+              <button class="btn-secondary" id="vocabAudioBtn">🔊 Nghe phát âm</button>
+            </div>
+            <input
+              type="text"
+              id="typingBox"
+              class="typing-input"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="Gõ từ tiếng Anh tương ứng..."
+              value="${state.typedAnswer.replace(/"/g, '&quot;')}"
+              ${state.checked ? 'disabled' : ''}
+            />
+          `;
+          onCheck = () => {
+            const typedClean = cleanCompare(state.typedAnswer);
+            if (!typedClean) {
+              document.getElementById('typingBox')?.focus();
+              return;
+            }
+            evaluateResult(typedClean === cleanCompare(item.word), item, item.word, `Nghĩa: ${item.meaning} · Ví dụ: "${item.example}"`);
+          };
+        } else {
+          const choices = buildMeaningChoices(item.meaning, item, pool);
+          bodyHtml = `
+            <div class="question-prompt">${modeTag} · CHỌN NGHĨA ĐÚNG</div>
+            <div class="target-phrase">${item.word}</div>
+            <div class="target-ipa">${item.ipa || ''} · Chủ đề: ${item.topic}</div>
+            <div class="action-row" style="margin-bottom:8px;">
+              <button class="btn-secondary" id="vocabAudioBtn">🔊 Nghe từ</button>
+              <button class="btn-secondary" id="vocabExBtn">Xem câu ví dụ</button>
+            </div>
+            <div id="vocabExBox" class="target-ipa" style="display:none;background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;">"${item.example}"</div>
+            <div class="choice-grid">
+              ${choices.map(ch => {
+                let cls = 'choice-btn';
+                if (state.checked) {
+                  if (ch === item.meaning) cls += ' correct';
+                  else if (ch === state.selectedChoice) cls += ' wrong';
+                } else if (ch === state.selectedChoice) {
+                  cls += ' selected';
+                }
+                return `<button class="${cls}" data-choice="${ch.replace(/"/g, '&quot;')}">${ch}</button>`;
+              }).join('')}
+            </div>
+          `;
+          onCheck = () => {
+            const picked = state.selectedChoice || choices[0];
+            evaluateResult(picked === item.meaning, item, item.meaning, `Ví dụ: "${item.example}"`);
+          };
+        }
       }
 
       document.getElementById('lessonBody').innerHTML = `
         <div class="question-box">
-          <div class="question-prompt">${promptLabel} · ${item.topic}</div>
-          <div class="target-phrase">${headline}</div>
-          <div class="target-ipa">${subline}</div>
-
-          <div class="action-row" style="margin-top:6px;margin-bottom:10px;">
-            <button class="btn-secondary" id="playAudioBtn">🔊 Nghe (${state.speechRate}x)</button>
-            ${isTyping
-              ? `<button class="btn-secondary" id="letterHintBtn">${state.showLetterHint ? 'Ẩn gợi ý chữ' : '💡 Gợi ý chữ đầu'}</button>`
-              : state.mode === 'speaking'
-                ? `<button class="btn-secondary" id="micSpeakBtn">🎙️ Nói thử</button>`
-                : `<button class="btn-secondary" id="toggleSpeedBtn">Đổi tốc độ</button>`
-            }
-          </div>
-
-          <div id="helperNote" class="target-ipa" style="display:none;background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;"></div>
-
-          ${isTyping
-            ? `<input
-                type="text"
-                id="englishAnswerInput"
-                class="typing-input"
-                autocomplete="off"
-                autocapitalize="none"
-                spellcheck="false"
-                placeholder="Nhập từ hoặc cụm từ tiếng Anh..."
-                value="${state.typedAnswer.replace(/"/g, '&quot;')}"
-                ${state.checked ? 'disabled' : ''}
-              />`
-            : `<div class="choice-grid">
-                ${choices.map((ch) => {
-                  let cls = 'choice-btn';
-                  if (state.checked) {
-                    if (ch === item.meaning) cls += ' correct';
-                    else if (ch === state.selectedChoice) cls += ' wrong';
-                  } else if (ch === state.selectedChoice) {
-                    cls += ' selected';
-                  }
-                  return `<button class="${cls}" data-choice="${ch.replace(/"/g, '&quot;')}">${ch}</button>`;
-                }).join('')}
-              </div>`
-          }
-
+          ${bodyHtml}
           ${state.checked
             ? `<div class="result-banner ${state.isCorrect ? 'ok' : 'err'}">
                 <strong>${state.isCorrect ? '✅ Chính xác! +10 XP' : '❌ Chưa đúng (-1 ❤️)'}</strong>
-                <div style="font-size:13px;margin-top:4px;">
-                  Đáp án chuẩn: <strong>${item.word}</strong> ${item.ipa ? `(${item.ipa})` : ''} — ${item.meaning}
-                </div>
-                <div class="target-ipa" style="margin-top:4px;margin-bottom:0;">Ví dụ: "${item.example}"</div>
+                <div style="font-size:13px;margin-top:4px;">${state.lastDetail || ''}</div>
               </div>`
             : ''
           }
         </div>
-
         ${!state.checked
           ? `<button class="btn-duo" id="checkAnswerBtn">KIỂM TRA</button>`
           : `<button class="btn-duo" id="nextStepBtn">${safeStep + 1 < unitItems.length ? 'TIẾP TỤC →' : 'HOÀN THÀNH CHẶNG ✓'}</button>`
         }
       `;
 
-      document.getElementById('playAudioBtn').addEventListener('click', () => {
-        speakText(kind === 'listen-type' ? item.word : `${item.word}. ${item.example}`, state.speechRate);
+      // Gắn sự kiện theo từng kỹ năng đang hiển thị
+      document.getElementById('listenNormalBtn')?.addEventListener('click', () => speakText(item.example && item.example.split(' ').length >= 3 ? item.example : item.word, 1.0));
+      document.getElementById('listenSlowBtn')?.addEventListener('click', () => speakText(item.example && item.example.split(' ').length >= 3 ? item.example : item.word, 0.75));
+      document.getElementById('pronAudioBtn')?.addEventListener('click', () => speakText(`${item.word}. ${item.example}`, state.speechRate));
+      document.getElementById('pronSpeedBtn')?.addEventListener('click', () => {
+        state.speechRate = state.speechRate === 1.0 ? 0.75 : (state.speechRate === 0.75 ? 1.15 : 1.0);
+        renderLesson();
       });
+      document.getElementById('vocabAudioBtn')?.addEventListener('click', () => speakText(`${item.word}. ${item.example}`, state.speechRate));
+      document.getElementById('vocabExBtn')?.addEventListener('click', () => {
+        const box = document.getElementById('vocabExBox');
+        if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      });
+      document.getElementById('vocabHintBtn')?.addEventListener('click', () => {
+        state.showLetterHint = !state.showLetterHint;
+        renderLesson();
+      });
+      document.getElementById('speakModelBtn')?.addEventListener('click', () => speakText(item.example || item.word, 0.95));
 
-      const hintBtn = document.getElementById('letterHintBtn');
-      if (hintBtn) {
-        hintBtn.addEventListener('click', () => {
-          state.showLetterHint = !state.showLetterHint;
-          renderLesson();
-        });
-      }
-
-      const speedBtn = document.getElementById('toggleSpeedBtn');
-      if (speedBtn) {
-        speedBtn.addEventListener('click', () => {
-          state.speechRate = state.speechRate === 1.0 ? 0.75 : (state.speechRate === 0.75 ? 1.15 : 1.0);
-          renderLesson();
-        });
-      }
-
-      const micBtn = document.getElementById('micSpeakBtn');
+      const micBtn = document.getElementById('speakMicBtn');
       if (micBtn) {
         micBtn.addEventListener('click', () => {
-          const note = document.getElementById('helperNote');
-          note.style.display = 'block';
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          const readout = document.getElementById('spokenReadout');
           if (!SpeechRec) {
-            note.textContent = `Mẫu đọc: "${item.word}" — Hãy đọc to theo âm thanh mẫu.`;
-            speakText(item.word, 0.9);
+            state.spokenText = item.word;
+            if (readout) readout.innerHTML = `Đã chọn đọc mẫu: "<strong>${item.word}</strong>"`;
             return;
           }
           const rec = new SpeechRec();
           rec.lang = 'en-US';
-          note.textContent = '🎧 Đang nghe bạn nói...';
+          if (readout) readout.textContent = '🎧 Đang nghe bạn đọc...';
           rec.onresult = (ev) => {
-            const spoken = ev.results[0][0].transcript || '';
-            note.textContent = `Bạn vừa nói: "${spoken}"`;
+            state.spokenText = (ev.results[0][0].transcript || '').trim();
+            if (readout) readout.innerHTML = `Giọng nhận diện: "<strong>${state.spokenText}</strong>"`;
           };
           rec.onerror = () => {
-            note.textContent = 'Chưa nhận được giọng nói, hãy thử lại.';
+            if (readout) readout.textContent = 'Chưa nhận được âm thanh, hãy thử lại.';
           };
           rec.start();
         });
       }
 
-      const typingInput = document.getElementById('englishAnswerInput');
-      if (typingInput) {
-        typingInput.addEventListener('input', (e) => {
+      const typingBox = document.getElementById('typingBox');
+      if (typingBox) {
+        typingBox.addEventListener('input', (e) => {
           state.typedAnswer = e.target.value;
         });
-        typingInput.addEventListener('keydown', (e) => {
+        typingBox.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' && !state.checked) {
             document.getElementById('checkAnswerBtn')?.click();
           }
@@ -1396,72 +1534,34 @@
         });
       });
 
-      const checkBtn = document.getElementById('checkAnswerBtn');
-      if (checkBtn) {
-        checkBtn.addEventListener('click', () => {
-          if (isTyping) {
-            const userClean = cleanCompare(state.typedAnswer);
-            const targetClean = cleanCompare(item.word);
-            if (!userClean) {
-              document.getElementById('englishAnswerInput')?.focus();
-              return;
-            }
-            state.isCorrect = userClean === targetClean;
-          } else {
-            if (!state.selectedChoice) {
-              state.selectedChoice = choices[0];
-            }
-            state.isCorrect = state.selectedChoice === item.meaning;
-          }
+      document.getElementById('checkAnswerBtn')?.addEventListener('click', () => {
+        if (typeof onCheck === 'function') onCheck();
+      });
 
-          state.checked = true;
+      document.getElementById('nextStepBtn')?.addEventListener('click', () => {
+        if (safeStep + 1 < unitItems.length) {
+          state.stepIndex = safeStep + 1;
+          state.selectedChoice = '';
+          state.typedAnswer = '';
+          state.spokenText = '';
+          state.showLetterHint = false;
+          state.checked = false;
+          state.isCorrect = false;
+          state.lastDetail = '';
+        } else {
+          state.finishedUnit = true;
+          state.lessonsDone += 1;
           markActiveDay();
-
-          if (state.isCorrect) {
-            state.xp += 10;
-            state.sessionXp += 10;
-            if (!state.learnedIds.includes(item.id)) {
-              state.learnedIds.push(item.id);
-            }
-            speakText(item.word, 1.0);
-          } else {
-            state.hearts = Math.max(0, state.hearts - 1);
-          }
-
           saveStats();
-          renderLesson();
-        });
-      }
-
-      const nextBtn = document.getElementById('nextStepBtn');
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          if (safeStep + 1 < unitItems.length) {
-            state.stepIndex = safeStep + 1;
-            state.selectedChoice = '';
-            state.typedAnswer = '';
-            state.showLetterHint = false;
-            state.checked = false;
-            state.isCorrect = false;
-          } else {
-            state.finishedUnit = true;
-            state.lessonsDone += 1;
-            markActiveDay();
-            saveStats();
-          }
-          renderLesson();
-        });
-      }
+        }
+        renderLesson();
+      });
     }
 
     function setMode(newMode, scroll = false) {
       state.mode = newMode;
-      state.stepIndex = 0;
-      state.selectedChoice = '';
-      state.typedAnswer = '';
-      state.showLetterHint = false;
-      state.checked = false;
-      state.isCorrect = false;
+      state.unitIndex = 0;
+      resetStepState();
       state.finishedUnit = false;
       state.sessionXp = 0;
 
@@ -1483,7 +1583,12 @@
       setMode('vocabulary', true);
     });
 
-    document.getElementById('continueBtn').addEventListener('click', () => setMode('vocabulary', true));
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      state.finishedUnit = false;
+      renderLesson();
+      scrollToStudio();
+    });
+
     document.getElementById('vocabBankBtn').addEventListener('click', () => setMode('vocabulary', true));
     document.getElementById('resetBtn').addEventListener('click', () => setMode('progress', true));
     document.getElementById('brandHomeBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -1491,11 +1596,7 @@
     document.getElementById('searchInput').addEventListener('input', (e) => {
       state.search = e.target.value;
       state.unitIndex = 0;
-      state.stepIndex = 0;
-      state.selectedChoice = '';
-      state.typedAnswer = '';
-      state.showLetterHint = false;
-      state.checked = false;
+      resetStepState();
       state.finishedUnit = false;
       if (state.mode === 'progress') state.mode = 'vocabulary';
       renderLesson();
