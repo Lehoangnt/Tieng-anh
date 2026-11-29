@@ -33,7 +33,7 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
-      background-image: 
+      background-image:
         radial-gradient(circle at 90% 8%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
         radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%);
       color: var(--text-primary);
@@ -381,7 +381,7 @@
     .quick-actions {
       display: flex;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .btn-secondary {
@@ -395,6 +395,54 @@
       border-radius: 14px;
       cursor: pointer;
       text-align: center;
+    }
+
+    /* Active Workspace Panel */
+    .workspace-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .workspace-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .workspace-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-sky);
+    }
+
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .item-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
     }
 
     /* Footer */
@@ -592,6 +640,17 @@
       <button class="btn-secondary" id="vocabBankBtn">Xem kho từ →</button>
     </section>
 
+    <!-- Interactive Workspace -->
+    <section class="workspace-card" id="workspaceCard">
+      <div class="workspace-top">
+        <div class="workspace-title" id="workspaceTitle">Bảng hoạt động</div>
+        <button class="btn-mini" id="completeSessionBtn">+ Ghi nhận 1 bài</button>
+      </div>
+      <div id="workspaceBody" class="stat-desc">
+        Bấm vào một kỹ năng, nút "Bắt đầu học", "Xem kho từ" hoặc gõ vào ô tìm kiếm để xem nội dung.
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="app-footer">
       AURA English · Phiên bản nền tảng 2.0 · Dữ liệu học tập lưu trên thiết bị
@@ -624,43 +683,134 @@
     </div>
   </nav>
 
-  <!-- Nạp file dữ liệu data-v2.js -->
-  <script src="./data-v2.js" onerror="console.log('Không tải được data-v2.js, chạy chế độ dữ liệu mặc định')"></script>
+  <script src="./data-v2.js" onerror="console.warn('Không tải được data-v2.js')"></script>
   <script>
-    const parsedSavedStats = JSON.parse(localStorage.getItem('aura_stats')) || {};
-    const libraryCount = Array.isArray(window.AURA_DATA)
-      ? window.AURA_DATA.length
-      : (parsedSavedStats.library || 0);
-
-    const savedStats = {
-      words: parsedSavedStats.words || 0,
-      streak: parsedSavedStats.streak || 0,
-      lessons: parsedSavedStats.lessons || 0,
-      library: libraryCount
-    };
-
-    function renderStats() {
-      document.getElementById('statWords').textContent = savedStats.words;
-      document.getElementById('statStreak').textContent = savedStats.streak;
-      document.getElementById('habitStreakNum').textContent = savedStats.streak;
-      document.getElementById('statLessons').textContent = savedStats.lessons;
-      document.getElementById('statLibrary').textContent = savedStats.library;
+    function extractLibraryItems(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (raw && typeof raw === 'object') {
+        const merged = [];
+        for (const val of Object.values(raw)) {
+          if (Array.isArray(val)) merged.push(...val);
+        }
+        return merged;
+      }
+      return [];
     }
 
-    // Xử lý chuyển tab thanh điều hướng dưới
+    const libraryItems = extractLibraryItems(window.AURA_DATA);
+    const parsedSaved = JSON.parse(localStorage.getItem('aura_stats')) || {};
+
+    const stats = {
+      words: Number(parsedSaved.words) || 0,
+      streak: Number(parsedSaved.streak) || 0,
+      lessons: Number(parsedSaved.lessons) || 0,
+      library: libraryItems.length > 0 ? libraryItems.length : (Number(parsedSaved.library) || 0)
+    };
+
+    const workspaceTitle = document.getElementById('workspaceTitle');
+    const workspaceBody = document.getElementById('workspaceBody');
+    const workspaceCard = document.getElementById('workspaceCard');
+
+    function saveAndRenderStats() {
+      localStorage.setItem('aura_stats', JSON.stringify(stats));
+      document.getElementById('statWords').textContent = stats.words;
+      document.getElementById('statStreak').textContent = stats.streak;
+      document.getElementById('habitStreakNum').textContent = stats.streak;
+      document.getElementById('statLessons').textContent = stats.lessons;
+      document.getElementById('statLibrary').textContent = stats.library;
+    }
+
+    function renderItems(items, emptyText) {
+      if (!items.length) {
+        workspaceBody.innerHTML = `<div class="stat-desc">${emptyText}</div>`;
+        return;
+      }
+      const rows = items.slice(0, 15).map((item, idx) => {
+        if (typeof item === 'string') {
+          return `<div class="item-row">${idx + 1}. ${item}</div>`;
+        }
+        const word = item.word || item.term || item.en || item.title || `Mục #${idx + 1}`;
+        const meaning = item.meaning || item.vi || item.definition || item.desc || '';
+        const ipa = item.ipa || item.phonetic ? ` <span class="stat-desc">(${item.ipa || item.phonetic})</span>` : '';
+        return `<div class="item-row"><strong>${word}</strong>${ipa}${meaning ? ` — <span class="stat-desc">${meaning}</span>` : ''}</div>`;
+      }).join('');
+      workspaceBody.innerHTML = `<div class="item-list">${rows}</div>`;
+    }
+
+    function openSection(title, message, items = []) {
+      workspaceTitle.textContent = title;
+      if (items.length) {
+        renderItems(items, message);
+      } else {
+        workspaceBody.innerHTML = `<div class="stat-desc">${message}</div>`;
+      }
+      workspaceCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
         btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        if (tab === 'home') {
+          openSection('Trang chủ', `Đang có ${stats.library} mục trong kho dữ liệu. Chọn kỹ năng hoặc bấm Bắt đầu học để luyện tập.`);
+        } else if (tab === 'vocab') {
+          openSection('Kho từ vựng', 'Chưa có mục từ vựng nào trong data-v2.js.', libraryItems);
+        } else if (tab === 'review') {
+          openSection('Ôn tập thông minh', `Bạn đã ghi nhớ ${stats.words} từ. Bấm "+ Ghi nhận 1 bài" sau khi ôn xong để cập nhật tiến độ.`);
+        } else if (tab === 'listen') {
+          openSection('Luyện nghe hiểu', 'Chọn một từ hoặc câu trong kho từ vựng để bắt đầu nghe và luyện phản xạ.');
+        } else if (tab === 'progress') {
+          openSection('Tiến độ học tập', `Đã hoàn thành ${stats.lessons} bài luyện tập · Chuỗi ${stats.streak} ngày · ${stats.words} từ đã ghi nhớ.`);
+        }
       });
     });
 
-    // Tương tác cơ bản để kiểm tra lưu tiến độ
-    document.getElementById('startLearningBtn').addEventListener('click', () => {
-      alert('Sẵn sàng bắt đầu bài học 20 phút hôm nay!');
+    document.querySelectorAll('.skill-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const name = card.querySelector('.skill-name')?.textContent || 'Kỹ năng';
+        const desc = card.querySelector('.skill-desc')?.textContent || '';
+        openSection(`Kỹ năng: ${name}`, `${desc}. Hiện có ${stats.library} mục dữ liệu sẵn sàng.`);
+      });
     });
 
-    renderStats();
+    document.getElementById('startLearningBtn').addEventListener('click', () => {
+      openSection('Bài học 20 phút mỗi ngày', 'Phiên học đã mở. Xem danh sách dữ liệu bên dưới hoặc bấm "+ Ghi nhận 1 bài" khi hoàn tất.', libraryItems);
+    });
+
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      openSection('Tiếp tục học', `Bài đã hoàn thành: ${stats.lessons}. Tiếp tục luyện tập ngay tại đây.`);
+    });
+
+    document.getElementById('vocabBankBtn').addEventListener('click', () => {
+      openSection('Kho từ vựng', 'Không tìm thấy mục nào trong data-v2.js.', libraryItems);
+    });
+
+    document.getElementById('completeSessionBtn').addEventListener('click', () => {
+      stats.lessons += 1;
+      stats.words += 1;
+      if (stats.streak === 0) stats.streak = 1;
+      saveAndRenderStats();
+      openSection('Đã lưu tiến độ', `Bài luyện tập: ${stats.lessons} · Từ đã ghi nhớ: ${stats.words} · Chuỗi: ${stats.streak} ngày.`);
+    });
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      openSection('Tùy chọn nhanh', `Kho dữ liệu hiện tại: ${stats.library} mục. Dữ liệu thống kê được lưu trên trình duyệt của thiết bị.`);
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        openSection('Bảng hoạt động', 'Nhập từ khóa để lọc nhanh trong kho dữ liệu.');
+        return;
+      }
+      const matched = libraryItems.filter(item =>
+        JSON.stringify(item).toLowerCase().includes(q)
+      );
+      openSection(`Kết quả tìm kiếm: "${e.target.value.trim()}"`, `Không tìm thấy mục khớp với "${e.target.value.trim()}".`, matched);
+    });
+
+    saveAndRenderStats();
   </script>
 </body>
 </html>
