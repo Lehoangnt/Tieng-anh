@@ -624,18 +624,20 @@
     </div>
   </nav>
 
-  <!-- Optional external data.js (nếu có sẽ tự nạp, nếu không có vẫn chạy mặc định không lỗi) -->
-  <script src="./data.js" onerror="console.log('Chạy chế độ dữ liệu mặc định')"></script>
+  <!-- Nạp file dữ liệu data-v2.js -->
+  <script src="./data-v2.js" onerror="console.log('Không tải được data-v2.js, chạy chế độ dữ liệu mặc định')"></script>
   <script>
-    // Khởi tạo dữ liệu từ localStorage hoặc data.js nếu có
-    const defaultStats = {
-      words: 0,
-      streak: 0,
-      lessons: 0,
-      library: Array.isArray(window.AURA_DATA) ? window.AURA_DATA.length : 0
-    };
+    const parsedSavedStats = JSON.parse(localStorage.getItem('aura_stats')) || {};
+    const libraryCount = Array.isArray(window.AURA_DATA)
+      ? window.AURA_DATA.length
+      : (parsedSavedStats.library || 0);
 
-    const savedStats = JSON.parse(localStorage.getItem('aura_stats')) || defaultStats;
+    const savedStats = {
+      words: parsedSavedStats.words || 0,
+      streak: parsedSavedStats.streak || 0,
+      lessons: parsedSavedStats.lessons || 0,
+      library: libraryCount
+    };
 
     function renderStats() {
       document.getElementById('statWords').textContent = savedStats.words;
