@@ -19699,10 +19699,7 @@ window.AURA_DATA = {
         "Luôn chia động từ ở dạng nguyên thể không 'to'",
         "Chỉ dùng khi nói về tương lai xa"
       ],
-      "answer": "Diễn tả hành động bắt đầu ở quá khứ còn liên quan hiện tại hoặc kinh nghiệm.",
-      "explanation": "Thì hiện tại hoàn thành (Present Perfect): Diễn tả hành động bắt đầu ở quá khứ còn liên quan hiện tại hoặc kinh nghiệm. Ví dụ: I have backed up the project files."
-      }
-    ]
-  };
-      
+       }
+      ]
+    };
   
